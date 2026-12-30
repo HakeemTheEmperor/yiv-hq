@@ -28,6 +28,8 @@ Career · Open source · Side project · Craft · Learning · Health · Finances
 
 ## API sketch (Go server → JSON)
 
+Exact request/response shapes, status codes, and the error envelope: `docs/api-contract.md`.
+
 ```
 GET    /api/roadmap?year=YYYY         current user's roadmap, items grouped by quarter, with themes
 GET    /api/themes                    the eight themes

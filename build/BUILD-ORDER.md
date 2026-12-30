@@ -1,0 +1,39 @@
+# YIV build order
+
+The **total** build order across `yiv-server` and `yiv-app`, as numbered steps grouped into phases. Each step is a file `build/p-<NNN>.md`. The hundreds digit is the phase: `p-0xx` = phase 0, `p-1xx` = phase 1, and so on.
+
+## Status convention
+
+Every step file carries a `**Status:**` line — one of `todo`, `in-progress`, `done`. That line is the single source of truth for progress. The `next-task` skill advances it; the `end-phase` skill verifies a phase against the real repos.
+
+Each step file also ends with a `## Commit` section — a ready-to-paste commit message outlining what that step does. `next-task` surfaces it when the step finishes.
+
+## Phases & steps
+
+### Phase 0 — Foundations
+- `p-001` — Scaffold yiv-server (Go)
+- `p-002` — Schema, migrations & seed
+- `p-003` — Scaffold yiv-app (React + Vite + TS) + tokens → CSS
+
+### Phase 1 — Backend API
+- `p-101` — Domain models + pgx store
+- `p-102` — GitHub OAuth + sessions
+- `p-103` — HTTP handlers + routes
+
+### Phase 2 — Frontend
+- `p-201` — API client + auth flow
+- `p-202` — Design-system components (React)
+- `p-203` — Roadmap view (read)
+- `p-204` — Interactions (add / edit / move / notes / reorder)
+
+### Phase 3 — Ship
+- `p-301` — States, responsive, light/dark, run & deploy
+
+## How to use
+
+- **"next task"** → the `next-task` skill (`skills/next-task/`) finds the first step whose dependencies are `done` and starts it.
+- **"end phase N"** → the `end-phase` skill (`skills/end-phase/`) checks every step in phase N actually passes its acceptance checks, not just its Status line.
+
+## Progress log
+
+_(phase completions are recorded here by `end-phase`.)_

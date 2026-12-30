@@ -1,0 +1,54 @@
+/* YIV design tokens — compiled from design/tokens.json.
+   Light under :root / [data-theme="light"]; dark overrides under [data-theme="dark"]. */
+
+:root,
+[data-theme="light"] {
+  --surface-page:#ebe5d8; --surface-raised:#f3eee4; --surface-sunken:#e3dccb;
+  --ink:#201c17; --ink-secondary:#5c5349; --ink-muted:#675d50;
+  --rule:#cdc3b0; --field-border:#8c8068;
+  --accent:#8a2432; --accent-strong:#6e1c27; --accent-soft:#f1dedb; --on-accent:#f7f3ea;
+  --secondary:#33495f; --focus-ring:var(--accent);
+
+  --font-display:"Fraunces", Georgia, "Times New Roman", serif;
+  --font-text:"Libre Franklin", system-ui, -apple-system, sans-serif;
+
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px;
+  --space-6:32px; --space-7:48px; --space-8:64px; --space-9:96px;
+
+  --radius-none:0; --radius-sm:3px; --radius-md:6px; --radius-pill:999px;
+  --shadow-pop:0 6px 20px rgba(32,28,23,.14);
+
+  --bp-sm:640px; --bp-md:1024px; --bp-lg:1280px;
+  --space-block:clamp(24px,4vw,32px);
+  --space-section:clamp(40px,7vw,96px);
+  --page-pad:clamp(20px,5vw,64px);
+  --measure:66ch;
+}
+
+[data-theme="dark"] {
+  --surface-page:#1a1714; --surface-raised:#231f1a; --surface-sunken:#14110e;
+  --ink:#ece6d9; --ink-secondary:#b5ac9c; --ink-muted:#9c9280;
+  --rule:#3a342c; --field-border:#7a7161;
+  --accent:#de7a82; --accent-strong:#eca0a6; --accent-soft:#35211f; --on-accent:#1a1714;
+  --secondary:#8fb0ce;
+  --shadow-pop:0 6px 20px rgba(0,0,0,.45);
+}
+
+/* Type styles (fixed sizes) */
+.t-year-fixed{font-family:var(--font-display);font-weight:360;font-size:96px;line-height:.9;letter-spacing:-.025em}
+.numeral{font-family:var(--font-display);font-weight:380;font-size:44px;line-height:1;letter-spacing:-.01em}
+.title{font-family:var(--font-display);font-weight:400;font-size:30px;line-height:1.1}
+.heading{font-family:var(--font-display);font-weight:400;font-size:24px;line-height:1.18}
+.lead{font-family:var(--font-display);font-style:italic;font-weight:360;font-size:21px;line-height:1.3}
+.body-lg{font-family:var(--font-text);font-weight:400;font-size:17px;line-height:1.55}
+.body{font-family:var(--font-text);font-weight:400;font-size:15px;line-height:1.5}
+.meta{font-family:var(--font-text);font-weight:400;font-size:13px;line-height:1.45}
+.label{font-family:var(--font-text);font-weight:500;font-size:12px;line-height:1.35;letter-spacing:.02em}
+.btn-text{font-family:var(--font-text);font-weight:500;font-size:14px;line-height:1}
+
+/* Fluid display utilities — clamp(mobile, viewport, desktop) */
+.t-year{font-family:var(--font-display);font-weight:360;line-height:.9;letter-spacing:-.025em;font-size:clamp(64px,8vw,96px)}
+.t-numeral{font-family:var(--font-display);font-weight:380;line-height:1;letter-spacing:-.01em;font-size:clamp(32px,4.5vw,44px)}
+.t-title{font-family:var(--font-display);font-weight:400;line-height:1.1;font-size:clamp(24px,3vw,30px)}
+.t-heading{font-family:var(--font-display);font-weight:400;line-height:1.18;font-size:clamp(20px,2.4vw,24px)}
+.t-lead{font-family:var(--font-display);font-style:italic;font-weight:360;line-height:1.3;font-size:clamp(18px,2.2vw,21px)}

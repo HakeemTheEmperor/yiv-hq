@@ -2,6 +2,7 @@
 
 Live, browsable: https://claude.ai/artifact/5kGfbM17bDTMtTJM7EajCd
 Machine-readable tokens: `design/tokens.json` (keep in sync with the live artifact).
+In-repo reference (compiled CSS + the roadmap spread): `design/reference/` — **build `yiv-app` from this**, since the live artifacts can't be opened by tooling.
 Direction & rationale: `decisions/0006-editorial-design-system.md`.
 
 ## Foundations

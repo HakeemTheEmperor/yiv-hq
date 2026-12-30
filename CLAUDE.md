@@ -1,0 +1,11 @@
+# yiv-hq — read me first
+
+This repo is the source of truth for YIV (a year-recorder: roadmap + records + year-end wrapped). The application code lives in sibling repos `yiv-server` (Go API) and `yiv-app` (React/Vite/TS SPA).
+
+If you're picking up the build:
+
+1. Read `skills/yiv-conventions/SKILL.md` — stack, data model, design rules.
+2. Read `build/BUILD-ORDER.md` and the `build/p-NNN.md` step files — the total build order. Use the `next-task` skill to start the next unblocked step; `end-phase` to verify a phase. Each step ends with a ready-to-paste commit message.
+3. Reference as you build: `docs/data-model.md` (schema + Go structs), `docs/api-contract.md` (exact request/response shapes), `docs/roadmap-module.md` (v0 spec), `docs/design-system.md`, and `design/` (`tokens.json`, plus `reference/` with the compiled `tokens.css`, component CSS, and the roadmap spread HTML — the design in-repo, since the live design artifacts can't be opened here).
+
+Decisions are ADRs in `decisions/` (append-only). Keep `docs/data-model.md`, `diagrams/yiv-schema.drawio`, and `design/` in step with reality. v0 is the roadmap module only; records, GitHub sync, image uploads, and the wrapped are deferred but designed for.

@@ -9,8 +9,8 @@ YIV is a year-recorder: it logs work (jobs, open-source contributions, projects 
 
 ## Repos
 
-- `yiv-server` — Go HTTP API. Postgres via **pgx with hand-written SQL** (no ORM, no codegen). GitHub OAuth; sessions as a signed HMAC cookie.
-- `yiv-app` — TypeScript SPA on **React + Vite**, consuming the Go API over JSON. Holds the editorial UI and the design system.
+- `yiv-server` — Go HTTP API, **three layers** (web → service → store → models; `decisions/0009`). Postgres via **pgx, hand-written SQL** (no ORM). Store methods take a `DBTX`; services own transactions and declare narrow consumer-side `Store` interfaces; domain errors map to the `{ error }` envelope. GitHub OAuth; signed-cookie session.
+- `yiv-app` — **React + Vite + TypeScript** SPA. A namespaced **`yiv` client SDK** (`src/sdk`) wraps every endpoint; **TanStack Query** hooks on top; **CSS Modules** over the design tokens; **dnd-kit** for reorder; **React Router**. Deployed on a separate host under the same parent domain as the API (`decisions/0008`).
 - `yiv-hq` — decisions (`decisions/`), docs (`docs/`), diagrams, design tokens, skills. The source of truth.
 
 ## Data model (v0 = roadmap)
@@ -20,6 +20,7 @@ YIV is a year-recorder: it logs work (jobs, open-source contributions, projects 
 - One roadmap per user per year. Items have a required `theme_id` (one of 8 seeded themes), a `status` (planned/in_progress/done/dropped, manual), a `target_quarter` (1–4) and optional `target_date`, plus `original_quarter` for the slip.
 - A move updates the item **and** inserts a change row in `item_updates` in one transaction; notes are `kind='note'` rows. This timeline is what the wrapped mines.
 - IDs are Go `string`; cast `id::text` in selects and `$n::uuid` for id params.
+- API contract: `docs/api-contract.md` (camelCase JSON, `{ error: { code, message } }` envelope).
 
 ## Design rules
 
