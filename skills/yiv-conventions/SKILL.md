@@ -21,6 +21,7 @@ YIV is a year-recorder: it logs work (jobs, open-source contributions, projects 
 - A move updates the item **and** inserts a change row in `item_updates` in one transaction; notes are `kind='note'` rows. This timeline is what the wrapped mines.
 - IDs are Go `string`; cast `id::text` in selects and `$n::uuid` for id params.
 - API contract: `docs/api-contract.md` (camelCase JSON, `{ error: { code, message } }` envelope).
+- v1 (planned): a unified `records` table (job/contribution/project, `details` JSONB) + `attachments`, a chronological **journal**, a top-nav shell with a **year switcher**, and blob storage (local dev / R2 prod, upload through the API with EXIF stripped). Records can link to a roadmap item (`roadmap_item_id`, the "fulfils" link). See `decisions/0010`–`0012` and `build/p-4xx`–`p-6xx`.
 
 ## Design rules
 

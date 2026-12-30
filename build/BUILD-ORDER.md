@@ -8,6 +8,8 @@ Every step file carries a `**Status:**` line — one of `todo`, `in-progress`, `
 
 Each step file also ends with a `## Commit` section — a ready-to-paste commit message outlining what that step does. `next-task` surfaces it when the step finishes.
 
+The **final step of each v1 phase (4-6) is a docs sync** (`p-404`, `p-504`, `p-602`): reconcile `yiv-hq`'s docs, ERD, and design reference with what the phase actually built before the next phase starts, so the repo always matches the running product. (The v0 phases 0-3 shipped before this convention and have no separate sync step.)
+
 ## Phases & steps
 
 ### Phase 0 — Foundations
@@ -21,13 +23,29 @@ Each step file also ends with a `## Commit` section — a ready-to-paste commit 
 - `p-103` — HTTP handlers + routes
 
 ### Phase 2 — Frontend
-- `p-201` — API client + auth flow
+- `p-201` — Client SDK + data hooks + auth flow
 - `p-202` — Design-system components (React)
 - `p-203` — Roadmap view (read)
 - `p-204` — Interactions (add / edit / move / notes / reorder)
 
-### Phase 3 — Ship
+### Phase 3 — Ship (v0)
 - `p-301` — States, responsive, light/dark, run & deploy
+
+### Phase 4 — Records backend (v1)
+- `p-401` — Records + editions schema, models, store & service
+- `p-402` — Blob storage + image upload
+- `p-403` — Records, attachments & editions HTTP API
+- `p-404` — Docs sync (end of Phase 4)
+
+### Phase 5 — Records frontend (v1)
+- `p-501` — Records SDK + data hooks
+- `p-502` — App shell, navigation, year switcher & journal view
+- `p-503` — Record create/edit + image upload UI
+- `p-504` — Docs sync (end of Phase 5)
+
+### Phase 6 — Ship (v1)
+- `p-601` — States, responsive, R2 wiring, run & deploy
+- `p-602` — Docs sync (end of Phase 6 — v1 shipped)
 
 ## How to use
 
