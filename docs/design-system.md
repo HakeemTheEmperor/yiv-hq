@@ -1,9 +1,10 @@
 # Design system reference
 
 Live, browsable: https://claude.ai/artifact/5kGfbM17bDTMtTJM7EajCd
+v1 navigation mock (masthead · paper bottom bar · scrolling nameplate · edition picker): https://claude.ai/artifact/PbvzsrGMMMPuLXwdozdNN3
 Machine-readable tokens: `design/tokens.json` (keep in sync with the live artifact).
 In-repo reference (compiled CSS + the roadmap spread): `design/reference/` — **build `yiv-app` from this**, since the live artifacts can't be opened by tooling.
-Direction & rationale: `decisions/0006-editorial-design-system.md`.
+Direction & rationale: `decisions/0006-editorial-design-system.md`. Navigation decisions: `decisions/0012`.
 
 ## Foundations
 
@@ -17,6 +18,8 @@ Direction & rationale: `decisions/0006-editorial-design-system.md`.
 ## Components
 
 Button (primary / secondary / ghost) · Status marker (the rings + the correction mark) · Tag (theme label) · Section header (quarter band) · Entry row · Field.
+
+v1 adds a **record card** (a record entry with an inline image strip) for the journal, a hand-rolled **dropzone** for uploads, and the navigation components — the **masthead** (desktop), the **paper bottom bar** (mobile, label-only + oxblood correction mark), and the **edition picker** — all built on the same tokens. Reference: the v1 navigation mock linked above.
 
 ## How `yiv-app` consumes it
 

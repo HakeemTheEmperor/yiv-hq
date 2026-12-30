@@ -149,3 +149,154 @@ type Update struct {
 - On create, `original_quarter == target_quarter`.
 - A move that changes the quarter updates `target_quarter` **and** inserts a `quarter_change` row (`from_value`/`to_value` = the quarters) in one transaction; likewise `status_change` and `date_change`.
 - `theme_id` must reference an `is_active` theme.
+
+---
+
+## Future — identity model (deferred)
+
+**Not built in v1** — v1 stays on v0's `users.github_id`. This records the **agreed target shape** for when email / Google sign-in is added, so adding it is additive (no rewrite, no duplicate accounts). GitHub stays the only provider until then. Rationale: `decisions/0005` (amendment). Would land as a future `identities` migration.
+
+```sql
+-- users becomes pure profile: github_id/github_login move to identities
+alter table users drop column github_id;
+alter table users drop column github_login;
+-- (id, name, avatar_url, created_at stay)
+
+-- one row per sign-in method a user has
+create table identities (
+    id           uuid        primary key default gen_random_uuid(),
+    user_id      uuid        not null references users(id) on delete cascade,
+    provider     text        not null check (provider in ('github','email','google')),
+    provider_uid text        not null,          -- GitHub user id, Google sub, or the email
+    login        text,                          -- provider handle (e.g. github_login)
+    email        text,                          -- verified email, used for account linking
+    created_at   timestamptz not null default now(),
+    unique (provider, provider_uid)
+);
+create index on identities (user_id);
+create index on identities (email);
+```
+
+- **Linking by verified email:** a new sign-in whose verified email matches an existing identity attaches to that `user_id` instead of creating a second account.
+- **GitHub stays first-class:** the `github` identity still carries the token used for v1.5 contribution sync (`docs/github-sync.md`); an email/Google-only user has no GitHub connection until they link one.
+- **Deferred:** nothing here is built in v1; when added, only `provider = 'github'` exists at first, with `email` / `google` reserved so each new method is a new row.
+
+> Note: the v0 `users` table above (with `github_id`/`github_login`) is what v1 runs on. This section is the target for when a second sign-in method is added — not current schema.
+
+---
+
+## v1 — editions (year lifecycle)
+
+Each `roadmaps` row is an **edition**. **No schema change** — the creation window and lifecycle are service logic. Rationale: `decisions/0013`.
+
+- **Creation window (service-enforced):** `currentYear − 2 ≤ year ≤ currentYear + 10`. `roadmaps.year` stays open-ended; validation lives in the edition service. Viewing any existing edition is uncapped. Default landing is the current year, created on first sign-in.
+- **Lifecycle, derived from the clock:**
+  - `live` — `year >= currentYear` (the current year, or a future planning edition); fully editable.
+  - `grace` — `year < currentYear` but within **30 days** of Jan 1; fully editable.
+  - `sealed` — after the grace window; the **plan freezes**.
+- **Sealed semantics:**
+  - `roadmap_items` + `item_updates`: immutable (no insert / update / delete).
+  - `records`: **append-only** — new rows allowed (implicitly "added after close": `created_at` > the seal), existing pre-seal records not edited/deleted, GitHub sync may still upsert.
+
+```go
+type EditionState string
+const (
+    EditionLive   EditionState = "live"
+    EditionGrace  EditionState = "grace"
+    EditionSealed EditionState = "sealed"
+)
+
+// graceEnd = 30 days after Jan 1 of curYear.
+func StateFor(year, curYear int, now time.Time) EditionState {
+    switch {
+    case year >= curYear:
+        return EditionLive
+    case now.Before(graceEnd(curYear)):
+        return EditionGrace
+    default:
+        return EditionSealed
+    }
+}
+```
+
+---
+
+## v1 — records (planned)
+
+The record side — jobs, open-source contributions, and projects built — as one chronological journal, plus image uploads. Rationale: `decisions/0010` (model), `0011` (image storage). Added in migration `0002_records.sql`.
+
+```sql
+create table records (
+    id              uuid        primary key default gen_random_uuid(),
+    roadmap_id      uuid        not null references roadmaps(id) on delete cascade,
+    kind            text        not null check (kind in ('job','contribution','project')),
+    title           text        not null,
+    description     text        not null default '',
+    theme_id        smallint    references themes(id),                       -- optional tag/filter
+    url             text,
+    occurred_on     date        not null,                                    -- journal sort key
+    ended_on        date,                                                    -- ranges only
+    source          text        not null default 'manual' check (source in ('manual','github')),
+    roadmap_item_id uuid        references roadmap_items(id) on delete set null,  -- "fulfils"
+    details         jsonb       not null default '{}',
+    created_at      timestamptz not null default now(),
+    updated_at      timestamptz not null default now()
+);
+create index on records (roadmap_id, occurred_on desc);
+-- v1.5 GitHub sync upserts idempotently
+create unique index on records ((details->>'repo'), (details->>'prNumber'))
+    where source = 'github' and kind = 'contribution';
+
+create table attachments (
+    id           uuid        primary key default gen_random_uuid(),
+    record_id    uuid        not null references records(id) on delete cascade,
+    storage_key  text        not null,          -- local path key OR S3/R2 object key
+    content_type text        not null,
+    byte_size    integer     not null,
+    width        integer,
+    height       integer,
+    sort_order   integer     not null default 0,
+    created_at   timestamptz not null default now()
+);
+create index on attachments (record_id, sort_order);
+```
+
+### `details` JSONB by kind
+- **job** — `{ company, employmentType? }`
+- **contribution** — `{ repo, prNumber, state }` (state: `open` | `merged` | `closed`)
+- **project** — `{ stack: [], demoUrl? }`
+
+### Go types (sketch)
+```go
+type Record struct {
+    ID, RoadmapID      string
+    Kind               string          // job | contribution | project
+    Title, Description string
+    ThemeID            *int
+    URL                *string
+    OccurredOn         time.Time
+    EndedOn            *time.Time
+    Source             string          // manual | github
+    RoadmapItemID      *string         // "fulfils"
+    Details            map[string]any
+    Attachments        []Attachment
+    CreatedAt, UpdatedAt time.Time
+}
+
+type Attachment struct {
+    ID, RecordID  string
+    StorageKey    string
+    ContentType   string
+    ByteSize      int
+    Width, Height *int
+    SortOrder     int
+}
+```
+
+### Invariants (service-enforced)
+- `occurred_on` required; `ended_on` optional (ranges).
+- A new record **binds to the edition of its `occurred_on` year** — the service resolves (or creates, within the creation window) that year's roadmap, not the currently-viewed one.
+- A linked `roadmap_item_id` must belong to the same user + year.
+- `theme_id`, if set, references an `is_active` theme.
+- Attachments: JPEG/PNG/WebP only, ≤10 MB each, ≤12 per record; EXIF stripped, width/height captured on upload (`decisions/0011`).
+- A record's edition must not be `sealed` for edits/deletes; appends (new records) stay allowed on a sealed edition (`decisions/0013`).

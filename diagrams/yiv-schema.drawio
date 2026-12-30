@@ -1,5 +1,5 @@
 <mxfile host="app.diagrams.net" type="device">
-  <diagram name="YIV roadmap schema" id="yiv-roadmap-schema">
+  <diagram name="YIV schema" id="yiv-roadmap-schema">
     <mxGraphModel dx="1100" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="826" math="0" shadow="0">
       <root>
         <mxCell id="0" />
@@ -19,6 +19,12 @@
         <mxCell id="updates" value="&lt;b&gt;item_updates&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;id uuid (PK)&lt;br&gt;item_id uuid (FK)&lt;br&gt;kind text&lt;br&gt;body text&lt;br&gt;from_value text&lt;br&gt;to_value text&lt;br&gt;created_at timestamptz" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;spacingRight=10;spacingTop=6;fillColor=#f3eee4;strokeColor=#8c8068;fontColor=#201c17;fontSize=12;arcSize=6;" vertex="1" parent="1">
           <mxGeometry x="820" y="220" width="250" height="180" as="geometry" />
         </mxCell>
+        <mxCell id="records" value="&lt;b&gt;records&lt;/b&gt;  &lt;font color=&quot;#8c8068&quot;&gt;(v1)&lt;/font&gt;&lt;hr size=&quot;1&quot;&gt;id uuid (PK)&lt;br&gt;roadmap_id uuid (FK)&lt;br&gt;kind text&lt;br&gt;title text&lt;br&gt;description text&lt;br&gt;theme_id smallint (FK)&lt;br&gt;url text&lt;br&gt;occurred_on date&lt;br&gt;ended_on date&lt;br&gt;source text&lt;br&gt;roadmap_item_id uuid (FK)&lt;br&gt;details jsonb&lt;br&gt;created_at timestamptz&lt;br&gt;updated_at timestamptz" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;spacingRight=10;spacingTop=6;fillColor=#ebe5d8;strokeColor=#8a2432;fontColor=#201c17;fontSize=12;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="430" y="560" width="270" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="attachments" value="&lt;b&gt;attachments&lt;/b&gt;  &lt;font color=&quot;#8c8068&quot;&gt;(v1)&lt;/font&gt;&lt;hr size=&quot;1&quot;&gt;id uuid (PK)&lt;br&gt;record_id uuid (FK)&lt;br&gt;storage_key text&lt;br&gt;content_type text&lt;br&gt;byte_size int&lt;br&gt;width int&lt;br&gt;height int&lt;br&gt;sort_order int&lt;br&gt;created_at timestamptz" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;spacingRight=10;spacingTop=6;fillColor=#f3eee4;strokeColor=#8c8068;fontColor=#201c17;fontSize=12;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="820" y="560" width="250" height="190" as="geometry" />
+        </mxCell>
         <mxCell id="e_users_roadmaps" value="owns" style="edgeStyle=entityRelationEdgeStyle;rounded=0;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;strokeColor=#185FA5;strokeWidth=2;fontColor=#185FA5;fontSize=11;" edge="1" parent="1" source="users" target="roadmaps">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
@@ -29,6 +35,18 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="e_items_updates" value="logs" style="edgeStyle=entityRelationEdgeStyle;rounded=0;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;strokeColor=#534AB7;strokeWidth=2;fontColor=#534AB7;fontSize=11;" edge="1" parent="1" source="items" target="updates">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_roadmaps_records" value="contains" style="edgeStyle=entityRelationEdgeStyle;rounded=0;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;strokeColor=#3B6D11;strokeWidth=2;fontColor=#3B6D11;fontSize=11;" edge="1" parent="1" source="roadmaps" target="records">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_themes_records" value="classifies" style="edgeStyle=entityRelationEdgeStyle;rounded=0;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;strokeColor=#BA7517;strokeWidth=2;fontColor=#BA7517;fontSize=11;" edge="1" parent="1" source="themes" target="records">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_items_records" value="fulfils" style="edgeStyle=entityRelationEdgeStyle;rounded=0;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;dashed=1;strokeColor=#0F6E56;strokeWidth=2;fontColor=#0F6E56;fontSize=11;" edge="1" parent="1" source="items" target="records">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_records_attachments" value="has" style="edgeStyle=entityRelationEdgeStyle;rounded=0;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;strokeColor=#D85A30;strokeWidth=2;fontColor=#D85A30;fontSize=11;" edge="1" parent="1" source="records" target="attachments">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
       </root>

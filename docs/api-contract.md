@@ -8,7 +8,7 @@ The exact HTTP contract between `yiv-app` and `yiv-server`, so each can be built
 - **JSON casing: camelCase** on the wire (Go maps `target_quarter` ↔ `targetQuarter`).
 - **Auth:** a signed session cookie (`decisions/0005`, `0008`). Requests send `credentials: 'include'`. Unauthenticated `/api/*` → `401`.
 - **CORS:** the API allows the app origin with `credentials: true` (dev via Vite proxy; prod via the app subdomain). See `decisions/0008`.
-- **Errors:** non-2xx returns `{ "error": { "code": "string", "message": "string" } }`. Codes: `unauthorized`, `not_found`, `validation`, `forbidden`, `internal`.
+- **Errors:** non-2xx returns `{ "error": { "code": "string", "message": "string" } }`. Codes: `unauthorized`, `not_found`, `validation`, `forbidden`, `conflict`, `sealed`, `internal`.
 - **Ownership:** every `/api/*` handler scopes to the session user; another user's resource → `404` (not `403`, to avoid leaking existence).
 
 ## Resource shapes
@@ -85,3 +85,62 @@ GET  /api/me                 -> 200 { "id", "githubLogin", "name", "avatarUrl" }
 - `targetQuarter` ∈ 1..4; `targetDate`, if set, falls in that quarter of the roadmap's year.
 - `themeId` references an `is_active` theme.
 - `reorder.orderedIds` must be exactly the current items of quarter `q` (no adds/drops).
+
+## Editions (v1)
+
+An edition is one year; the year switcher reads these (`decisions/0013`).
+
+```jsonc
+GET /api/editions
+// 200 -> { "editions": [ { "year": 2026, "state": "live|grace|sealed", "current": true }, ... ],
+//          "window": { "min": 2024, "max": 2036 } }   // min = currentYear-2, max = currentYear+10
+
+POST /api/editions
+// body: { "year": 2027 }
+// 201 -> { "year": 2027, "state": "live", "current": false }
+//        | 400 validation (year outside the window) | 409 { code: "conflict" } (already exists)
+```
+
+**Sealing.** Mutating a **sealed** edition's plan → `409 { "error": { "code": "sealed" } }`. Applies to `POST /api/items`, `PATCH /api/items/{id}`, `/move`, `/status`, `/notes`, `/reorder`, `DELETE /api/items/{id}`. Records stay **append-only** on a sealed edition: `POST /api/records` is allowed; `PATCH` / `DELETE` of a pre-seal record → `409 sealed`. `GET /api/roadmap?year=` and `GET /api/records?year=` require an existing edition (else `404`).
+
+## Records & attachments (v1)
+
+Same conventions (camelCase, cookie auth, `{ error }` envelope). `details` is a free-form object echoed as-is per kind.
+
+```jsonc
+// Record
+{ "id": "uuid", "kind": "job|contribution|project",
+  "title": "string", "description": "string",
+  "theme": { "id": 2, "slug": "open-source", "name": "Open source" } | null,
+  "url": "https://…" | null,
+  "occurredOn": "2026-05-09", "endedOn": null,
+  "source": "manual|github",
+  "roadmapItemId": "uuid" | null,
+  "details": { },
+  "attachments": [ /* Attachment */ ],
+  "createdAt": "RFC3339", "updatedAt": "RFC3339" }
+
+// Attachment
+{ "id": "uuid", "recordId": "uuid", "url": "/api/attachments/uuid",
+  "contentType": "image/jpeg", "byteSize": 12345, "width": 1600, "height": 1200, "sortOrder": 0 }
+```
+
+```jsonc
+GET    /api/records?year=2026&kind=&themeId=
+// 200 -> { "records": [ /* Record, occurredOn desc */ ] }
+
+POST   /api/records
+// body: { "kind", "title", "description?", "themeId?", "url?",
+//         "occurredOn", "endedOn?", "roadmapItemId?", "details?" }
+// 201 -> Record | 400 validation (bad kind, roadmapItemId not owned, theme inactive)
+// Binds to the edition of occurredOn's year (auto-created if within the window).
+
+PATCH  /api/records/{id}        // partial update -> 200 Record   | 409 sealed (pre-seal record)
+DELETE /api/records/{id}        // 204 (cascades attachments + their blobs) | 409 sealed
+
+POST   /api/records/{id}/attachments
+// multipart/form-data: file=<image>  (JPEG/PNG/WebP, ≤10 MB, ≤12 per record; EXIF stripped)
+// 201 -> Attachment
+GET    /api/attachments/{id}    // dev: serves bytes; prod: 302 -> presigned S3/R2 URL
+DELETE /api/attachments/{id}    // 204
+```

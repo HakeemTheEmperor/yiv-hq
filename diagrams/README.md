@@ -10,4 +10,10 @@ Colours:
 - amber — `themes → roadmap_items` (classifies; no cascade)
 - purple — `roadmap_items → item_updates` (logs)
 
+v1 adds (`decisions/0010`):
+- green — `roadmaps → records` (contains)
+- amber — `themes → records` (classifies)
+- teal (dashed) — `roadmap_items → records` (fulfils; optional, set null)
+- coral — `records → attachments` (has)
+
 Keep this in step with `docs/data-model.md` when the schema changes.
