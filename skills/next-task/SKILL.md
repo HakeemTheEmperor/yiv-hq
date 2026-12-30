@@ -17,7 +17,18 @@ Advances the YIV build order in `yiv-hq/build/`.
 4. Open the selected step's `.md`. Also open what it references (`docs/data-model.md`, `docs/roadmap-module.md`, `docs/design-system.md`, `design/tokens.json`) and the `yiv-conventions` skill.
 5. Set that step's `**Status:**` to `in-progress`. Implement it in the correct repo (`yiv-server` or `yiv-app`) following its Approach and "What it does".
 6. When its "Done when" checks pass, set `**Status:**` to `done`.
-7. Report what was built, show the step's **Commit** message (ready to paste), and name the "Next" step. **Do not** auto-start the next step unless the user asks.
+7. Report what was built. Then list the files to be committed **grouped by folder/repo**, and give **each folder its own ready-to-paste commit message**. Every step touches at least `yiv-hq` (its own `p-NNN.md` Status flips to `done`), and usually one code repo too. Format:
+
+   ```
+   yiv-server — files: (cmd/yiv/main.go, migrations/0001_init.sql, …)
+     feat(server): add initial schema migration and theme seed
+     <body…>
+
+   yiv-hq — files: (build/p-002.md)
+     chore(build): mark p-002 done
+   ```
+
+   Use the step file's `## Commit` text as the code repo's message; for `yiv-hq` use a short `chore(build): mark p-NNN done` message (add any docs/decisions/design files the step also changed, under the same folder). Then name the "Next" step. **Do not** auto-start the next step unless the user asks.
 
 ## Rules
 
