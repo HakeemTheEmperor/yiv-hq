@@ -42,3 +42,12 @@ Each step file also ends with a `## Commit` section — a ready-to-paste commit 
   themes, idempotent on re-run (p-002); `yiv-app` `npm run build` clean,
   `tokens.json` compiles to `tokens.css` with paper background, Fraunces
   `.t-year` heading, and a dark override (p-003). Next: `p-101`.
+- **2026-12-30 — Phase 1 (Backend API) complete.** Verified against the real
+  repo: `go build`/`go vet` clean; unit tests pass (fake-store `Move` → slip +
+  quarter_change, p-101; OAuth callback creates a user, session set/get, tamper
+  rejected, logout clears, p-102); integration smoke round-trips
+  user→roadmap→item→update grouped by quarter against Postgres (p-101); and a
+  live server exercises every API endpoint (p-103) — unauthenticated `/api/*` →
+  401, create/list/move(slip+quarter_change)/note/reorder return the documented
+  camelCase shapes, bad themeId → 400 validation, missing item → 404 not_found,
+  CORS preflight for the app origin. Next: `p-201`.
