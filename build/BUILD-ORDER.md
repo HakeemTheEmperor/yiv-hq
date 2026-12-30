@@ -51,3 +51,13 @@ Each step file also ends with a `## Commit` section — a ready-to-paste commit 
   401, create/list/move(slip+quarter_change)/note/reorder return the documented
   camelCase shapes, bad themeId → 400 validation, missing item → 404 not_found,
   CORS preflight for the app origin. Next: `p-201`.
+- **2026-12-30 — Phase 2 (Frontend) complete.** Verified against the real repo:
+  `npm run build` (tsc + Vite) clean; the `yiv` SDK covers every API-contract
+  endpoint with `YivError` + credentialed fetch (p-201); all six design-system
+  components present, token-driven, both theme palettes bundled (p-202); and a
+  live run through the Vite dev proxy confirms the flow — unauthenticated
+  `/api/me` → 401, `/auth/github/login` → 302 to GitHub, the roadmap renders
+  grouped-by-quarter from `/api/roadmap` with the correction mark on a slip
+  (p-203), and drag-reorder persists across a refetch (p-204). (No browser tool
+  in this environment, so component pixels/drag were verified via build + the
+  data-layer behaviours, not screenshots.) Next: `p-301`.
