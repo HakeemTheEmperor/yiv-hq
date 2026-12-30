@@ -97,3 +97,23 @@ The **final step of each v1 phase (4-6) is a docs sync** (`p-404`, `p-504`, `p-6
   topology). (No browser tool here, so pixels/drag/theme-flip were verified via
   build + bundle inspection + the live DB/API path, not screenshots.) The build
   order is complete; next is v1 — see `docs/overview.md`.
+- **2026-12-31 — Phase 4 (Records backend, v1) complete.** Verified against the
+  real repo: `go build`/`go vet`/`go test ./...` clean. Migration `0002_records`
+  adds `records` + `attachments` + the partial unique github index, idempotent
+  on re-run (p-401); `EditionService` (window validation, live/grace/sealed from
+  the clock) and `RecordService` (occurred-on edition binding, roadmap-item
+  link, append-on-sealed) with fake-store unit tests + a Postgres round-trip
+  (p-401); a `blob.Store` with local + S3-compatible drivers chosen by
+  `STORAGE_BACKEND`, and a media pipeline that caps size, strips EXIF/XMP
+  format-preservingly, and captures dimensions — a JPEG-with-GPS upload stores
+  with its metadata gone (p-402); and a live server (throwaway Postgres + local
+  blob + forged session cookie) exercised every endpoint (p-403): editions
+  list/`window`/create (`400` out-of-window, `409 conflict` duplicate), records
+  CRUD + kind filter, multipart upload → `201` with dimensions → `GET` serves
+  bytes (dev) → delete, `?year=` on an uncreated edition → `404`, and seal
+  enforcement — append to a sealed year `201`, but record edit and item
+  PATCH/move/delete there → `409 sealed`, while a live year stays mutable. Docs
+  synced: data-model + api-contract titles cover v0+v1, the `endedOn ≥
+  occurredOn` invariant is written down, and the ERD already carries
+  `records`/`attachments`; no divergence from ADRs 0010/0011/0013, so no new ADR.
+  Next: `p-501`.

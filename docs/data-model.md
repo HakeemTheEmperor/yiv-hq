@@ -1,6 +1,6 @@
-# Data model (v0 — roadmap)
+# Data model (v0 roadmap + v1 records)
 
-The authoritative schema for the roadmap module. Diagram: `diagrams/yiv-schema.drawio`. Rationale: `decisions/0004-roadmap-data-model.md`.
+The authoritative schema. The v0 roadmap module is below; the v1 record side (records, attachments) and the edition year-model are in the later sections. Diagram: `diagrams/yiv-schema.drawio` (includes the v1 tables). Rationale: `decisions/0004-roadmap-data-model.md` (roadmap), `0010`/`0011` (records, image storage), `0013` (editions).
 
 ```
 users ──< roadmaps ──< roadmap_items ──< item_updates
@@ -221,7 +221,7 @@ func StateFor(year, curYear int, now time.Time) EditionState {
 
 ---
 
-## v1 — records (planned)
+## v1 — records
 
 The record side — jobs, open-source contributions, and projects built — as one chronological journal, plus image uploads. Rationale: `decisions/0010` (model), `0011` (image storage). Added in migration `0002_records.sql`.
 
@@ -294,7 +294,7 @@ type Attachment struct {
 ```
 
 ### Invariants (service-enforced)
-- `occurred_on` required; `ended_on` optional (ranges).
+- `occurred_on` required; `ended_on` optional (ranges). When set, `ended_on` is not before `occurred_on`.
 - A new record **binds to the edition of its `occurred_on` year** — the service resolves (or creates, within the creation window) that year's roadmap, not the currently-viewed one.
 - A linked `roadmap_item_id` must belong to the same user + year.
 - `theme_id`, if set, references an `is_active` theme.

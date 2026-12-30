@@ -1,6 +1,6 @@
-# API contract (v0 — roadmap)
+# API contract (v0 roadmap + v1 records)
 
-The exact HTTP contract between `yiv-app` and `yiv-server`, so each can be built independently. Endpoint list and rationale: `roadmap-module.md`; model fields: `data-model.md`.
+The exact HTTP contract between `yiv-app` and `yiv-server`, so each can be built independently. The v0 roadmap endpoints are below; the v1 editions, records, and attachments endpoints are in the later sections. Endpoint list and rationale: `roadmap-module.md`; model fields: `data-model.md`.
 
 ## Conventions
 
@@ -132,7 +132,9 @@ GET    /api/records?year=2026&kind=&themeId=
 POST   /api/records
 // body: { "kind", "title", "description?", "themeId?", "url?",
 //         "occurredOn", "endedOn?", "roadmapItemId?", "details?" }
-// 201 -> Record | 400 validation (bad kind, roadmapItemId not owned, theme inactive)
+// 201 -> Record | 400 validation (bad kind, missing title/occurredOn,
+//                 endedOn before occurredOn, roadmapItemId not owned or a
+//                 different year, theme inactive)
 // Binds to the edition of occurredOn's year (auto-created if within the window).
 
 PATCH  /api/records/{id}        // partial update -> 200 Record   | 409 sealed (pre-seal record)
