@@ -36,4 +36,9 @@ Each step file also ends with a `## Commit` section — a ready-to-paste commit 
 
 ## Progress log
 
-_(phase completions are recorded here by `end-phase`.)_
+- **2026-12-30 — Phase 0 (Foundations) complete.** Verified against the real
+  repos: `yiv-server` `go build`/`go vet` clean and `GET /healthz` → 200
+  (p-001); migrations run against Postgres creating all 5 tables + seeding 8
+  themes, idempotent on re-run (p-002); `yiv-app` `npm run build` clean,
+  `tokens.json` compiles to `tokens.css` with paper background, Fraunces
+  `.t-year` heading, and a dark override (p-003). Next: `p-101`.
