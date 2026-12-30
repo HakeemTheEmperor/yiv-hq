@@ -61,3 +61,21 @@ Each step file also ends with a `## Commit` section — a ready-to-paste commit 
   (p-203), and drag-reorder persists across a refetch (p-204). (No browser tool
   in this environment, so component pixels/drag were verified via build + the
   data-layer behaviours, not screenshots.) Next: `p-301`.
+- **2026-12-30 — Phase 3 (Ship) complete. v0 done.** Verified against the real
+  repos: both deployable artifacts build clean — `npm run build` → `dist/`
+  (SPA) and `go build -o bin/yiv` → a single static binary with migrations
+  embedded; `go vet` clean. States are in the interface's voice, not raw gaps —
+  a `StateNote` component drives roadmap loading/error (error offers a retry),
+  quarters invite the first entry and surface reorder failures, and both forms
+  already show mutation errors (p-301). A11y: a global
+  `prefers-reduced-motion: reduce` block (covers dnd-kit) plus `:focus-visible`
+  rings and `role`/`aria-busy` on state regions; layout is fluid with a 640px
+  breakpoint and the light/dark choice persists (both palettes bundled). Run &
+  seed: `compose.yaml` (local Postgres) + `scripts/seed.sql` + Makefile
+  `db`/`db-down`/`seed`/`dev`; a live run (`make db` → server migrate → seed
+  applied twice, idempotent) produced the demo roadmap with the Q1→Q3 slip and
+  its `quarter_change` note. Both READMEs carry from-clean-clone run steps
+  (Windows / Git Bash) and a deploy note (env vars, build commands, ADR-0008
+  topology). (No browser tool here, so pixels/drag/theme-flip were verified via
+  build + bundle inspection + the live DB/API path, not screenshots.) The build
+  order is complete; next is v1 — see `docs/overview.md`.
