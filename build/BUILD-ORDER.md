@@ -195,3 +195,20 @@ The **final step of each v1/v1.5 phase (4-7) is a docs sync** (`p-404`, `p-504`,
   the ERD (`records`/`attachments` + FKs), and `design/reference` all match the
   shipped code. **v1 is complete.** Next: **v1.5 — GitHub sync**
   (`docs/github-sync.md`).
+- **2026-12-31 — Phase 7 (GitHub sync, v1.5) complete.** Verified against the
+  real repos, not the Status lines. yiv-server: `go build`/`go vet`/`go test
+  ./...` clean (incl. new `crypto`, `github`, and `service` sync/connection
+  unit tests); migration `0004_github_connections.sql` present and idempotent;
+  all four `/api/github/{connection,connect,sync}` routes wired under
+  `requireUser`. p-703 was also exercised live on a throwaway Postgres + a
+  GraphQL stub: connect stored an encrypted token (ciphertext at rest,
+  decrypts for use), `sync` upserted a PR as a github-source record with the
+  merge-date `occurred_on`, a second immediate sync returned `429 cooldown`, a
+  revoked token returned `409 needs_reconnect`, and re-sync stayed idempotent.
+  yiv-app: `npm run build` + `npm run lint` clean (4 pre-existing warnings);
+  `yiv.github.*` SDK + `useGithubConnection`/`useSyncYear`/`useDisconnectGithub`
+  hooks present; `GithubPanel` mounted in the journal; synced badge on
+  github-source cards. yiv-hq docs (data-model, api-contract, overview staging,
+  github-sync, ERD, ADR 0019, CLAUDE/README/skill) all describe v1.5 as
+  shipped. **v1.5 is complete.** Next: **v2 — the wrapped**
+  (`docs/wrapped-spec.md`).
