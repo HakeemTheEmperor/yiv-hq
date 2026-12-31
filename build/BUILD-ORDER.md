@@ -318,3 +318,21 @@ The **final step of each v1/v1.5/v1.6/v2/v2.5 phase (4-10) is a docs sync** (`p-
   as shipped. No doc still calls the favicon a stand-in. **v2.5 is complete.**
   Next is **v3 — the CLI** (`docs/future.md`), deferred, with no `p-NNN` steps
   authored yet.
+- **2026-12-31 — Phase 10 (Brand mark, v2.5) verified (end-phase).** Re-ran the
+  acceptance checks against the real repos, not the Status lines. yiv-app: `npm
+  run build` (tsc + Vite) clean and `npm run lint` at the 5 known pre-existing
+  warnings; `YivWordmark`/`YivWordmark.module.css`/`YivIcon` present and exported
+  from `components/index.ts`, the wordmark wired into the masthead + mobile
+  nameplate (p-1001); the icon asset set — `yiv-icon.svg`, `apple-touch-icon`
+  180, favicon 32 + 16, PWA 192/512 + `manifest.webmanifest` (valid JSON) —
+  present and **served from `dist/`**, with the `<head>` carrying the icon /
+  apple-touch / manifest links, oxblood `theme-color`, and the "Year in View"
+  title (p-1002); `Wrapped.tsx` renders the wordmark on the cover + card and
+  `shareCard.ts` hand-paints the framed "YIV" into the export (p-1003). yiv-hq
+  docs: overview shows v2.5 **Shipped**, design-system carries the **Brand mark**
+  section, and the reference matches the build (p-1004). yiv-server `go build
+  ./...` still clean — v2.5 touched no schema or API (ERD unchanged), as
+  recorded. All four steps `p-1001`–`p-1004` `done` and passing. **Phase 10 is
+  complete — the authored build order (v0 → v2.5) is finished.** Next is
+  **v3 — the CLI** (`docs/future.md`), deferred, with no `p-NNN` steps authored
+  yet.
