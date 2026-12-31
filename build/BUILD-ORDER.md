@@ -66,6 +66,7 @@ The **final step of each v1/v1.5/v1.6/v2 phase (4-9) is a docs sync** (`p-404`, 
 - `p-903` — Frontend: the eight scenes + motion engine
 - `p-904` — Frontend: shareable card image export
 - `p-905` — Docs sync (end of Phase 9 — v2 shipped)
+- `p-906` — Share reachable at the end of the reveal — follow-on after the sync (UX fix from review); no docs change
 
 ## How to use
 
