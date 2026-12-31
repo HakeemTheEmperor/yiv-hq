@@ -8,7 +8,7 @@ Every step file carries a `**Status:**` line — one of `todo`, `in-progress`, `
 
 Each step file also ends with a `## Commit` section — a ready-to-paste commit message outlining what that step does. `next-task` surfaces it when the step finishes.
 
-The **final step of each v1/v1.5 phase (4-7) is a docs sync** (`p-404`, `p-504`, `p-602`, `p-705`): reconcile `yiv-hq`'s docs, ERD, and design reference with what the phase actually built before the next phase starts, so the repo always matches the running product. (The v0 phases 0-3 shipped before this convention and have no separate sync step.)
+The **final step of each v1/v1.5/v1.6 phase (4-8) is a docs sync** (`p-404`, `p-504`, `p-602`, `p-705`, `p-803`): reconcile `yiv-hq`'s docs, ERD, and design reference with what the phase actually built before the next phase starts, so the repo always matches the running product. (The v0 phases 0-3 shipped before this convention and have no separate sync step.)
 
 ## Phases & steps
 
@@ -54,6 +54,11 @@ The **final step of each v1/v1.5 phase (4-7) is a docs sync** (`p-404`, `p-504`,
 - `p-703` — Connect / sync / disconnect API
 - `p-704` — Frontend: connect, Sync button, synced marker
 - `p-705` — Docs sync (end of Phase 7 — v1.5 shipped)
+
+### Phase 8 — Bulk operations (v1.6)
+- `p-801` — Bulk endpoints (items + records)
+- `p-802` — Frontend: select-mode, action bar, undo-toast delete
+- `p-803` — Docs sync (end of Phase 8 — v1.6 shipped)
 
 ## How to use
 
