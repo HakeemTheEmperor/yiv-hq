@@ -276,3 +276,13 @@ The **final step of each v1/v1.5/v1.6/v2 phase (4-9) is a docs sync** (`p-404`, 
   (p-905). All five steps `done` and passing. **Phase 9 is complete — the build
   order (v0 → v2) is finished.** Next is **v3 — the CLI** (`docs/future.md`),
   deferred, with no `p-NNN` steps authored yet.
+- **2026-12-31 — Phase 9 re-verified (end-phase) with p-906.** `p-906` (a
+  follow-on fixing a review gap — the end-of-reveal overlay covered the card's
+  Share button) is `done`. Re-ran the checks: yiv-server `go build`/`go vet`
+  clean and the wrapped tests pass force-run; `GET /api/wrapped` still wired.
+  yiv-app `npm run build` clean and `npm run lint` at the 5 known warnings;
+  `Reveal` now surfaces a Share action on the end card alongside Replay/Done
+  (both the on-card and end-card Share call `downloadWrappedCard`), so the
+  client-side PNG export survives past the final scene's auto-advance — no
+  change to the share mechanism, so no docs re-sync. All six Phase 9 steps
+  (`p-901`–`p-906`) `done` and passing. **Phase 9 remains complete.**
