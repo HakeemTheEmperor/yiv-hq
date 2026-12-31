@@ -217,3 +217,20 @@ The **final step of each v1/v1.5/v1.6 phase (4-8) is a docs sync** (`p-404`, `p-
   github-sync, ERD, ADR 0019, CLAUDE/README/skill) all describe v1.5 as
   shipped. **v1.5 is complete.** Next: **v2 — the wrapped**
   (`docs/wrapped-spec.md`).
+- **2026-12-31 — Phase 8 (Bulk operations, v1.6) complete.** Verified against
+  the real repos, not the Status lines. yiv-server: `go build`/`go vet`/`go
+  test ./...` clean (incl. new `service` bulk unit tests — skip-sealed delete,
+  filter-set delete, all-or-nothing reject, blob cleanup); the five bulk routes
+  (`/api/items/bulk-delete|bulk-status|bulk-theme`,
+  `/api/records/bulk-delete|bulk-theme`) wired under `requireUser`; no schema
+  change. p-801 was also exercised live on a throwaway Postgres + forged
+  session: id and filter paths agreed, delete skipped + reported sealed rows,
+  the `source:github` filter targeted synced rows, mutations rejected a sealed
+  row (409) and a not-owned id (403), unauthenticated → 401. yiv-app: `npm run
+  build` + `npm run lint` clean (0 errors); `yiv.items.bulk*` / `yiv.records.
+  bulk*` SDK + hooks, a shared `SelectionProvider`, `SelectionBar` / `Toast` /
+  `ConfirmDialog`, and the select checkboxes on `EntryRow` / `RecordCard` all
+  present. yiv-hq docs (api-contract, overview staging, bulk-operations,
+  design-system, data-model "no schema change", CLAUDE/README/skill) all
+  describe v1.6 as shipped. **v1.6 is complete.** Next: **v2 — the wrapped**
+  (`docs/wrapped-spec.md`).
