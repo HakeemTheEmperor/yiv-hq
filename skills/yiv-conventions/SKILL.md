@@ -17,7 +17,7 @@ YIV is a year-recorder: it logs work (jobs, open-source contributions, projects 
 
 `users ──< roadmaps ──< roadmap_items ──< item_updates`, with `themes` classifying items (required, no cascade). Full schema: `yiv-hq/docs/data-model.md`. Key rules:
 
-- One roadmap per user per year. Items have a required `theme_id` (one of 8 seeded themes), a `status` (planned/in_progress/done/dropped, manual), a `target_quarter` (1–4) and optional `target_date`, plus `original_quarter` for the slip.
+- One roadmap per user per year. Items have a required `theme_id` (one of 9 seeded themes), a `status` (planned/in_progress/done/dropped, manual), a `target_quarter` (1–4) and optional `target_date`, plus `original_quarter` for the slip.
 - A move updates the item **and** inserts a change row in `item_updates` in one transaction; notes are `kind='note'` rows. This timeline is what the wrapped mines.
 - IDs are Go `string`; cast `id::text` in selects and `$n::uuid` for id params.
 - API contract: `docs/api-contract.md` (camelCase JSON, `{ error: { code, message } }` envelope).

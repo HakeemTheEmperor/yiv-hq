@@ -10,14 +10,14 @@ Plan a year as a roadmap and edit it as the year goes. The year reads as an edit
 
 - **Year / roadmap** — one per user per year. v0 shows the current year.
 - **Quarter** — Q1–Q4, the primary placement. Each is a section with a big numeral and its months.
-- **Item** — title, description, a required **theme** (one of eight), a **status**, a target quarter, an optional target date, and a manual sort position.
+- **Item** — title, description, a required **theme** (one of nine), a **status**, a target quarter, an optional target date, and a manual sort position.
 - **Status** — `planned` → `in_progress` → `done`, or `dropped`. Manual. Encoded by ring **shape** (open → part-filled → filled) plus a status word.
 - **Update** — a dated note you add as the year goes (marginalia), or an automatic change-log entry when something moves.
 - **Slip / correction** — when `target_quarter` differs from `original_quarter`, show the correction mark (struck old → new in oxblood for a forward slip; a quieter marker for a pull-in).
 
 ## Themes (seeded, fixed)
 
-Career · Open source · Side project · Craft · Learning · Health · Finances · YIV
+Career · Open source · Side project · Craft · Learning · Health · Finances · YIV · Faith
 
 ## Interactions
 
@@ -32,7 +32,7 @@ Exact request/response shapes, status codes, and the error envelope: `docs/api-c
 
 ```
 GET    /api/roadmap?year=YYYY         current user's roadmap, items grouped by quarter, with themes
-GET    /api/themes                    the eight themes
+GET    /api/themes                    the nine themes
 POST   /api/items                     create { title, description, theme_id, target_quarter, target_date? }
 PATCH  /api/items/{id}                edit fields
 POST   /api/items/{id}/move           { target_quarter?, target_date? }  → updates + change row

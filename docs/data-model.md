@@ -49,7 +49,8 @@ insert into themes (id, slug, name, sort_order) values
   (5, 'learning',     'Learning',     5),
   (6, 'health',       'Health',       6),
   (7, 'finances',     'Finances',     7),
-  (8, 'yiv',          'YIV',          8);
+  (8, 'yiv',          'YIV',          8),
+  (9, 'faith',        'Faith',        9);  -- added by migrations/0003 (decisions/0016)
 
 -- The core unit
 create table roadmap_items (
