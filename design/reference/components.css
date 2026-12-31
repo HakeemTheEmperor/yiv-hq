@@ -159,3 +159,18 @@ textarea.input{resize:vertical;min-height:70px;line-height:1.5}
 .ep-state{font-size:12.5px;color:var(--ink-secondary)}
 .ep-state--live{color:var(--accent);font-weight:500}
 .ep-state--sealed{color:var(--ink-muted)}
+
+/* Brand mark (v2.5, decisions/0022; full spec design/reference/brand-mark.html).
+   The framed "YIV" wordmark — supersedes the plain-text .wordmark above on the
+   masthead/nameplate. Host sets --cap (the YIV font-size); arm + stroke scale
+   from it. Ported in yiv-app as <YivWordmark> (+ <YivIcon> for the tile). */
+.yiv-wordmark{position:relative;display:inline-block;--cap:40px;--arm:calc(var(--cap)*0.16);--stroke:max(1.5px,calc(var(--cap)*0.028));--cc:var(--accent);padding:calc(var(--cap)*0.30) calc(var(--cap)*0.45)}
+.yiv-wordmark b{font-family:var(--font-display);font-weight:500;font-variation-settings:'opsz' 144;font-size:var(--cap);line-height:.9;letter-spacing:.02em;color:var(--ink)}
+.yiv-wordmark i{position:absolute;width:var(--arm);height:var(--arm)}
+.yiv-wordmark i:nth-of-type(1){top:0;left:0;border-top:var(--stroke) solid var(--cc);border-left:var(--stroke) solid var(--cc)}
+.yiv-wordmark i:nth-of-type(2){top:0;right:0;border-top:var(--stroke) solid var(--cc);border-right:var(--stroke) solid var(--cc)}
+.yiv-wordmark i:nth-of-type(3){bottom:0;left:0;border-bottom:var(--stroke) solid var(--cc);border-left:var(--stroke) solid var(--cc)}
+.yiv-wordmark i:nth-of-type(4){bottom:0;right:0;border-bottom:var(--stroke) solid var(--cc);border-right:var(--stroke) solid var(--cc)}
+.yiv-wordmark--rev{--cc:#f4e9df} .yiv-wordmark--rev b{color:#f4e9df}
+.yiv-wordmark--mono{--cc:var(--ink)}
+.yiv-sublabel{font-size:calc(var(--cap)*0.12);letter-spacing:.38em;color:var(--ink-muted);font-weight:500;padding-left:.38em;margin-top:calc(var(--cap)*0.12)}

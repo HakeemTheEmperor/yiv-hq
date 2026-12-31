@@ -292,3 +292,29 @@ The **final step of each v1/v1.5/v1.6/v2/v2.5 phase (4-10) is a docs sync** (`p-
   client-side PNG export survives past the final scene's auto-advance — no
   change to the share mechanism, so no docs re-sync. All six Phase 9 steps
   (`p-901`–`p-906`) `done` and passing. **Phase 9 remains complete.**
+- **2026-12-31 — Phase 10 (Brand mark, v2.5) complete. v2.5 shipped.** The YIV
+  identity ships as a *device* inside the editorial system — no new type or
+  colour (`decisions/0022`). yiv-app, `npm run build` + `npm run lint` clean (the
+  5 known pre-existing warnings) throughout: `YivWordmark` (framed "YIV" —
+  Fraunces + four oxblood crop corners, `reversed`/`mono`/`sublabel` variants,
+  stroke clamped ≥1.5px) and `YivIcon` (oxblood framed-"Y" tile, corners drop
+  ≤20px) are token-driven components; the masthead and mobile nameplate now
+  render the wordmark (p-1001). The favicon / app icon / PWA manifest serve the
+  real oxblood tile — `apple-touch-icon` 180, favicon 32 + 16 (Y-only), PWA
+  192/512 (any + maskable) — generated from one `public/yiv-icon.svg` by
+  `scripts/build-icons.py` (Pillow; the "Y" is a constructed stroked path, not a
+  Fraunces glyph, so the favicon needs no font), with `theme-color` oxblood,
+  the manifest linked, `<title>YIV — Year in View</title>`, and the purple
+  stand-in removed (p-1002). The wrapped carries the mark: the wordmark on the
+  cover (with sublabel) and the share-card scene, and the framed "YIV"
+  hand-painted into the client-side PNG export so the shared card matches the
+  screen (p-1003). Docs synced (p-1004): design-system gained a **Brand mark**
+  section, overview staging shows v2.5 **Shipped**, `brand-mark.html` +
+  `components.css` reconciled with the shipped components (the constructed-path
+  Y, the ≥1.5px stroke clamp; a new v2.5 `.yiv-wordmark` block), `docs/brand.md`
+  marked shipped with an "as built" note and **no material divergence from
+  `0022`** (so no follow-on ADR), data-model records "v2.5 — no schema change"
+  (ERD unchanged), and CLAUDE/README/the `yiv-conventions` skill describe v2.5
+  as shipped. No doc still calls the favicon a stand-in. **v2.5 is complete.**
+  Next is **v3 — the CLI** (`docs/future.md`), deferred, with no `p-NNN` steps
+  authored yet.

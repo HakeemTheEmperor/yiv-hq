@@ -1,4 +1,4 @@
-# Data model (v0 roadmap + v1 records + v1.5 GitHub sync + v1.6 bulk ops + v2 wrapped)
+# Data model (v0 roadmap + v1 records + v1.5 GitHub sync + v1.6 bulk ops + v2 wrapped + v2.5 brand mark)
 
 The authoritative schema. The v0 roadmap module is below; the v1 record side (records, attachments), the edition year-model, and the v1.5 `github_connections` table are in the later sections. Diagram: `diagrams/yiv-schema.drawio` (includes the v1 + v1.5 tables). Rationale: `decisions/0004-roadmap-data-model.md` (roadmap), `0010`/`0011` (records, image storage), `0013` (editions), `0017`/`0018` (GitHub sync + token storage).
 
@@ -344,3 +344,7 @@ v1.6 adds **no tables, columns, or indexes** — bulk delete / set-status / re-t
 ## v2 — the wrapped (no schema change)
 
 v2 adds **no tables, columns, or indexes** either (`decisions/0021`). `GET /api/wrapped` aggregates an edition's existing `records` + `roadmap_items` (theme inheritance via the `roadmap_item_id` "fulfils" link) **on read** — there is no snapshot/materialized table, because records stay append-only after an edition seals and a frozen snapshot would drift. The diagram (`diagrams/yiv-schema.drawio`) is therefore unchanged for v2.
+
+## v2.5 — the brand mark (no schema change)
+
+v2.5 is a frontend + static-asset slice (`decisions/0022`): the YIV wordmark and the framed-"Y" icon. **No tables, columns, indexes, or API** — nothing touches the data model or the server. The ERD is unchanged.

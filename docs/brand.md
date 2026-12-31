@@ -1,5 +1,7 @@
 # Brand mark (v2.5)
 
+**Status: shipped** (Phase 10, `build/p-1001`–`p-1004`). As built, with **no material divergence from `decisions/0022`**: the wordmark and icon ship as token-driven components (`YivWordmark` / `YivIcon`) on the masthead, mobile nameplate, and the wrapped cover + card + PNG export; the favicon / app icon / PWA manifest serve the oxblood framed-"Y" tile. Two build notes worth recording: the wordmark's corner **stroke is clamped to ≥1.5px** (scaling `.028× cap` above that) so it survives small sizes; and the icon "Y" is a **constructed stroked path**, not an outlined Fraunces glyph — simpler, legible at 16px, and still font-independent. The static PNGs (180 / 32 / 16 / 192 / 512) are generated from `yiv-app/public/yiv-icon.svg` by `yiv-app/scripts/build-icons.py` (Pillow; a one-off authoring step, outputs committed). The old stand-in favicon is gone.
+
 The YIV identity — a **wordmark** and an **icon**. Rationale: `decisions/0022`. Build source (copy-paste CSS + SVG): `design/reference/brand-mark.html`. Grounded in the editorial system (`decisions/0006`): Fraunces + Libre Franklin, oxblood, paper — the mark is a *device*, not a rebrand. No new colours or type.
 
 ## The wordmark
