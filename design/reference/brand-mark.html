@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>YIV — brand mark reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* The brand mark, build source for yiv-app (decisions/0022, docs/brand.md).
+     Tokens match design/reference/tokens.css. */
+  :root{
+    --paper:#ebe5d8; --raised:#f3eee4; --paper-hi:#f4e9df;
+    --ink:#201c17; --muted:#6b6256; --oxblood:#8a2432; --oxblood-lt:#d8838b;
+    --display:"Fraunces",Georgia,serif; --text:"Libre Franklin",system-ui,sans-serif;
+  }
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--text);padding:40px}
+  h2{font-family:var(--text);font-size:12px;letter-spacing:.16em;color:var(--muted);font-weight:600;margin:40px 0 16px}
+  .row{display:flex;gap:40px;align-items:center;flex-wrap:wrap}
+
+  /* ---- WORDMARK ----
+     A padding box with four absolutely-positioned corner spans. The host sets
+     --cap (the YIV font-size); arm + stroke scale from it. Corners are oxblood
+     on paper; add .yiv-wordmark--rev (on dark) or .yiv-wordmark--mono to flip. */
+  .yiv-wordmark{position:relative;display:inline-block;
+    --cap:72px; --arm:calc(var(--cap)*0.16); --stroke:2px; --cc:var(--oxblood);
+    padding:calc(var(--cap)*0.30) calc(var(--cap)*0.45)}
+  .yiv-wordmark b{font-family:var(--display);font-weight:500;font-variation-settings:'opsz' 144;
+    font-size:var(--cap);line-height:.9;letter-spacing:.02em;color:var(--ink)}
+  .yiv-wordmark i{position:absolute;width:var(--arm);height:var(--arm)}
+  .yiv-wordmark i:nth-child(1){top:0;left:0;border-top:var(--stroke) solid var(--cc);border-left:var(--stroke) solid var(--cc)}
+  .yiv-wordmark i:nth-child(2){top:0;right:0;border-top:var(--stroke) solid var(--cc);border-right:var(--stroke) solid var(--cc)}
+  .yiv-wordmark i:nth-child(3){bottom:0;left:0;border-bottom:var(--stroke) solid var(--cc);border-left:var(--stroke) solid var(--cc)}
+  .yiv-wordmark i:nth-child(4){bottom:0;right:0;border-bottom:var(--stroke) solid var(--cc);border-right:var(--stroke) solid var(--cc)}
+  .yiv-wordmark--rev{--cc:var(--paper-hi)} .yiv-wordmark--rev b{color:var(--paper-hi)}
+  .yiv-wordmark--mono{--cc:var(--ink)}
+  .sublabel{font-size:calc(var(--cap)*0.12);letter-spacing:.38em;color:var(--muted);font-weight:500;padding-left:.38em;margin-top:10px}
+  .on-ink{background:var(--ink);padding:24px 28px;border-radius:12px;display:inline-block}
+
+  .icon-row{display:flex;gap:18px;align-items:center}
+  figure{margin:0;text-align:center} figcaption{font-size:11px;color:var(--muted);margin-top:7px}
+</style>
+</head>
+<body>
+
+<h2>WORDMARK — medium corners, oxblood</h2>
+<div class="row">
+  <div>
+    <span class="yiv-wordmark" style="--cap:104px"><b>YIV</b><i></i><i></i><i></i><i></i></span>
+    <div class="sublabel" style="--cap:104px">YEAR IN VIEW</div>
+  </div>
+  <span class="yiv-wordmark" style="--cap:40px"><b>YIV</b><i></i><i></i><i></i><i></i></span>
+  <span class="yiv-wordmark yiv-wordmark--mono" style="--cap:40px"><b>YIV</b><i></i><i></i><i></i><i></i></span>
+  <span class="on-ink"><span class="yiv-wordmark yiv-wordmark--rev" style="--cap:40px"><b>YIV</b><i></i><i></i><i></i><i></i></span></span>
+</div>
+
+<h2>ICON — app icon &amp; favicon (one mark). Source SVG below; outline the Y or export PNG so the favicon doesn't need Fraunces.</h2>
+<div class="icon-row">
+  <figure>
+    <!-- yiv-icon.svg — 64 viewBox; recolour via the fills/strokes for alts. -->
+    <svg width="96" height="96" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="YIV">
+      <rect width="64" height="64" rx="14" fill="#8a2432"/>
+      <path d="M12 12h7M12 12v7M52 12h-7M52 12v7M12 52h7M12 52v-7M52 52h-7M52 52v-7" fill="none" stroke="#f4e9df" stroke-width="2.5"/>
+      <text x="32" y="45" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="38" fill="#f4e9df" text-anchor="middle">Y</text>
+    </svg>
+    <figcaption>180 / app &amp; favicon</figcaption>
+  </figure>
+  <figure>
+    <svg width="48" height="48" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect width="64" height="64" rx="14" fill="#8a2432"/>
+      <path d="M12 12h7M12 12v7M52 12h-7M52 12v7M12 52h7M12 52v-7M52 52h-7M52 52v-7" fill="none" stroke="#f4e9df" stroke-width="2.5"/>
+      <text x="32" y="45" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="38" fill="#f4e9df" text-anchor="middle">Y</text>
+    </svg>
+    <figcaption>32</figcaption>
+  </figure>
+  <figure>
+    <!-- 16px: corners dropped, Y only. -->
+    <svg width="16" height="16" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect width="64" height="64" rx="14" fill="#8a2432"/>
+      <text x="32" y="46" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="44" fill="#f4e9df" text-anchor="middle">Y</text>
+    </svg>
+    <figcaption>16 · Y only</figcaption>
+  </figure>
+  <figure>
+    <!-- paper alt -->
+    <svg width="48" height="48" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect width="64" height="64" rx="14" fill="#f3eee4" stroke="#201c17" stroke-opacity=".12"/>
+      <path d="M12 12h7M12 12v7M52 12h-7M52 12v7M12 52h7M12 52v-7M52 52h-7M52 52v-7" fill="none" stroke="#8a2432" stroke-width="2.5"/>
+      <text x="32" y="45" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="38" fill="#201c17" text-anchor="middle">Y</text>
+    </svg>
+    <figcaption>paper alt</figcaption>
+  </figure>
+  <figure>
+    <!-- ink alt -->
+    <svg width="48" height="48" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect width="64" height="64" rx="14" fill="#201c17"/>
+      <path d="M12 12h7M12 12v7M52 12h-7M52 12v7M12 52h7M12 52v-7M52 52h-7M52 52v-7" fill="none" stroke="#d8838b" stroke-width="2.5"/>
+      <text x="32" y="45" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="38" fill="#ece5d8" text-anchor="middle">Y</text>
+    </svg>
+    <figcaption>ink alt</figcaption>
+  </figure>
+</div>
+
+<p style="font-size:13px;color:#6b6256;max-width:620px;margin-top:28px;line-height:1.5">
+Port <code>.yiv-wordmark</code> into a <code>&lt;YivWordmark&gt;</code> CSS-Module component (props: <code>cap</code>, <code>sublabel</code>, <code>reversed</code>, <code>mono</code>) and the icon into <code>&lt;YivIcon size&gt;</code> that drops the corners at ≤20px. The favicon/app-icon PNGs are generated from <code>yiv-icon.svg</code> (Y outlined to a path first). Geometry + usage: <code>docs/brand.md</code>.
+</p>
+
+</body>
+</html>
