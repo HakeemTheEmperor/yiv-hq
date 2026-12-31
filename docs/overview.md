@@ -20,10 +20,10 @@ YIV is built in slices so each is usable on its own.
 | **v1** | The **record side**: a chronological **journal** of jobs / contributions / projects with image uploads, a year/**edition** switcher scoping both surfaces, and the record→roadmap "fulfils" link. | **Shipped** |
 | **v1.5** | **GitHub sync**: opt-in connect, then a per-edition "Sync {year}" that pulls your merged/open pull requests into the journal as contribution records. | **Shipped** (`docs/github-sync.md`) |
 | **v1.6** | **Bulk operations**: multi-select on the roadmap and journal — bulk delete (confirm + undo toast), set-status / re-theme for items, re-theme for records. | **Shipped** (`docs/bulk-operations.md`) |
-| v2 | The **wrapped**: the animated, live year-end reveal, computed from the record + roadmap (no schema change). | **Specced** (Phase 9) — **next** (`docs/wrapped-spec.md`, `decisions/0021`) |
+| **v2** | The **wrapped**: the animated, live year-end reveal (eight scenes, stories controller, client-side card export), computed from the record + roadmap on read — no schema change. | **Shipped** (`docs/wrapped-spec.md`, `decisions/0021`) |
 | v3 | A **CLI** (git × GitHub model): fast terminal capture — `yiv roadmap add`, `yiv journal add`, new editions — against the same API. | Idea, deferred (`docs/future.md`) |
 
-v0–v1.6 ship the *recorder* — the roadmap, the journal, GitHub sync that fills the open-source trail, and the bulk clean-up/re-tag tools over both surfaces. **v2 (the wrapped) is next** — fully specced with a build plan, and can run live year-round as a "so far" preview that graduates into the final reveal when an edition seals. Scheduled sync and private contributions remain future work (`docs/github-sync.md`, `docs/future.md`).
+v0–v1.6 ship the *recorder* — the roadmap, the journal, GitHub sync that fills the open-source trail, and the bulk clean-up/re-tag tools over both surfaces. **v2 (the wrapped) is shipped** — `GET /api/wrapped` aggregates an edition on read into the reveal, which runs live year-round as a "so far" preview and graduates into the final wrapped when an edition seals. **v3 (the CLI) is next** — deferred. Scheduled sync and private contributions remain future work (`docs/github-sync.md`, `docs/future.md`).
 
 ## The pieces
 

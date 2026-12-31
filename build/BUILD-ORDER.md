@@ -241,3 +241,19 @@ The **final step of each v1/v1.5/v1.6/v2 phase (4-9) is a docs sync** (`p-404`, 
   design-system, data-model "no schema change", CLAUDE/README/skill) all
   describe v1.6 as shipped. **v1.6 is complete.** Next: **v2 — the wrapped**
   (`docs/wrapped-spec.md`).
+- **2026-12-31 — p-905 (docs sync) done; Phase 9 (the wrapped, v2) complete.**
+  The end-of-phase docs sync for v2. api-contract gained a "The wrapped (v2)"
+  section (`GET /api/wrapped?year=` — the scene payloads, visibility rules,
+  content states, the 12-element `rhythm.months`, theme inheritance via the
+  fulfils link, client-side-only share); `docs/wrapped-spec.md` marked
+  **shipped** with an "as built" note (final threshold defaults 12/2/3,
+  `months` shape, client-side PNG export) and **no divergence from
+  `decisions/0021`** (so no follow-on ADR); `docs/overview.md` staging moves v2
+  to **Shipped** with v3 (CLI) next; `docs/data-model.md` gains a "v2 — no
+  schema change" note (ERD unchanged — confirmed); CLAUDE/README/the
+  `yiv-conventions` skill/design-system no longer say the wrapped is pending.
+  (The p-901–p-904 acceptance checks — server `go build`/`vet`/`test` with the
+  wrapped unit + integration tests and the live `GET /api/wrapped` run; app
+  `npm run build`/`lint` clean — were verified when those steps shipped.)
+  **v2 is complete; the wrapped is shipped.** Next: **v3 — the CLI**
+  (`docs/future.md`), deferred.

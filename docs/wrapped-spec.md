@@ -1,6 +1,15 @@
 # Wrapped (v2) spec
 
+**Status: shipped** (v2, Phase 9 — `build/p-901`–`p-905`). The endpoint is live at `GET /api/wrapped` (`docs/api-contract.md`); the frontend reveal, scenes, motion engine, and client-side card export are in `yiv-app`. **No divergence from `decisions/0021`** — the eight scenes, live always-on availability, the three content states, compute-on-read, and client-side-only share all shipped as designed; this doc is the reconciled spec, so no follow-on ADR was needed.
+
 The year-end **wrapped** — the record + roadmap turned into an animated, phone-first reveal. Rationale: `decisions/0021`. Design reference: the storyboard + motion preview built in chat (editorial/almanac look — Fraunces + Libre Franklin, paper/ink/oxblood, the correction-mark motif).
+
+## As built — notes from the implementation
+
+- **Thresholds** (server env, defaults): `WRAPPED_FULL_MIN_RECORDS=12`, `WRAPPED_FULL_MIN_THEMES=2`, `WRAPPED_MIN_RECORDS=3` — the planned defaults, unchanged.
+- **`rhythm.data.months`** shipped as a **12-element count array** (January→December), which the frontend draws as the month sparkline.
+- **Scene payloads** are the camelCase shapes in `docs/api-contract.md` → "The wrapped (v2)"; the server always returns the full ordered scene set tagged `visible`, and omits `scenes` (with a `message`) for the `future` / `nothing` states.
+- **Share** is a canvas PNG export of the card, drawn from the live theme tokens and the page's loaded fonts — no upload, no network call for the export, no public URL.
 
 **No schema change.** Every scene computes from existing tables — `records`, `roadmap_items`, `item_updates`, `themes` (`docs/data-model.md`). v2 is a read-only aggregation endpoint plus the frontend experience; it adds no capture.
 

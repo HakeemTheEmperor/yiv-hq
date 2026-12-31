@@ -1,6 +1,6 @@
-# API contract (v0 roadmap + v1 records + v1.5 GitHub sync + v1.6 bulk ops)
+# API contract (v0 roadmap + v1 records + v1.5 GitHub sync + v1.6 bulk ops + v2 wrapped)
 
-The exact HTTP contract between `yiv-app` and `yiv-server`, so each can be built independently. The v0 roadmap endpoints are below; the v1 editions, records, and attachments endpoints, the v1.5 GitHub-sync endpoints, and the v1.6 bulk-operation endpoints are in the later sections. Endpoint list and rationale: `roadmap-module.md`; model fields: `data-model.md`.
+The exact HTTP contract between `yiv-app` and `yiv-server`, so each can be built independently. The v0 roadmap endpoints are below; the v1 editions, records, and attachments endpoints, the v1.5 GitHub-sync endpoints, the v1.6 bulk-operation endpoints, and the v2 wrapped endpoint are in the later sections. Endpoint list and rationale: `roadmap-module.md`; model fields: `data-model.md`.
 
 ## Conventions
 
@@ -220,3 +220,38 @@ POST /api/records/bulk-theme
 
 - **Delete** is partial success: it deletes the mutable rows and lists the ones it skipped (`reason:"sealed"`); it deletes `source='github'` rows too (they re-appear on the next sync — the app warns first). Record delete collects attachment storage keys first, deletes rows in one transaction (attachments cascade), then best-effort deletes the blobs.
 - **Mutations** (set-status, re-theme) are all-or-nothing: a selected row that is not the user's → `403 forbidden`; any row in a sealed edition → `409 sealed`; nothing is written.
+
+## The wrapped (v2)
+
+One read-only endpoint aggregates an edition's records + roadmap into the year-end reveal — **computed on read, no snapshot, no schema change** (`decisions/0021`; spec `docs/wrapped-spec.md`). Same conventions; requires a session. The server decides every scene's `visible` flag and the content state; the client holds no threshold logic.
+
+```jsonc
+GET /api/wrapped?year=2026
+// ?year= defaults to the current edition; an explicit year that names an
+// edition the user never created → 404 not_found; a non-numeric year → 400.
+// 200 ->
+{
+  "year": 2026,
+  "editionState": "live",        // live | grace | sealed
+  "contentState": "full",        // full | quieter | nothing | future
+  "scenes": [                     // omitted for the future / nothing states
+    { "id": "cover",    "visible": true, "data": { "year": 2026, "label": "so far" } },
+    { "id": "headline", "visible": true, "data": { "moments": 41 } },
+    { "id": "themes",   "visible": true, "data": { "top": [ { "slug": "open-source", "name": "Open source", "pct": 34 } ] } },
+    { "id": "plan",     "visible": true, "data": { "planned": 12, "done": 8, "completion": 0.67, "slipped": 3, "pulledIn": 1, "netDrift": 2, "dropped": 0 } },
+    { "id": "oss",      "visible": true, "data": { "prs": 19, "repos": 7, "topRepo": "django/django" } },
+    { "id": "built",    "visible": true, "data": { "projects": 3, "roles": 1, "chips": ["open-source", "developer tooling"] } },
+    { "id": "rhythm",   "visible": true, "data": { "months": [3,5,12,0,0,0,0,0,0,0,0,0], "loudest": "March", "quarter": 1 } },
+    { "id": "card",     "visible": true, "data": { "done": 8, "prs": 19, "projects": 3, "moments": 41, "topTheme": "Open source" } }
+  ]
+}
+// future -> { "year": 2027, "editionState": "live", "contentState": "future",
+//            "message": "2027 hasn't happened yet." }     (no scenes)
+// nothing -> { ..., "contentState": "nothing", "message": "Nothing logged …" } (no scenes)
+```
+
+- `scenes` is always the full ordered set (`cover`→`card`) with each tagged `visible`; the client renders only the visible ones. Visibility rules: headline needs `moments ≥ WRAPPED_MIN_RECORDS`; themes needs ≥2 tagged themes; plan needs roadmap items; oss needs a GitHub connection **and** ≥1 merged PR; built needs ≥1 project or role; rhythm needs records in ≥3 distinct months; cover + card are always visible.
+- `contentState`: `full` when `moments ≥ WRAPPED_FULL_MIN_RECORDS (12)` across `≥ WRAPPED_FULL_MIN_THEMES (2)` themes; `quieter` when at least one content scene is visible but below that bar; `nothing` when none is; `future` for a year ahead of the current one. Thresholds are server env config (defaults in parentheses).
+- `rhythm.data.months` is a **12-element array**, January→December, of record counts.
+- A record's theme is `coalesce(records.theme_id, fulfilled_item.theme_id)` via the `roadmapItemId` "fulfils" link; untagged records fold into a hidden "other" that still counts toward the theme shares' denominator.
+- Share is a **client-side PNG export** of the card scene; there is no public shareable URL and no server upload in v2.
