@@ -342,3 +342,28 @@ The **final step of each v1/v1.5/v1.6/v2/v2.5/v2.6 phase (4-11) is a docs sync**
   complete — the authored build order (v0 → v2.5) is finished.** Next is
   **v3 — the CLI** (`docs/future.md`), deferred, with no `p-NNN` steps authored
   yet.
+- **2026-12-31 — p-1104 (deploy docs) done; Phase 11 (Deployment, v2.6)
+  complete. v2.6 shipped.** The end-of-phase docs sync for the deploy pipeline.
+  New `docs/DEPLOY.md` — the operator runbook: one-time setup (Cloudflare DNS for
+  the two subdomains, Neon, S3 + IAM, the prod GitHub OAuth app, the Render
+  blueprint + env incl. `TOKEN_ENC_KEY`, the Pages project + `VITE_API_URL`, the
+  `RENDER_DEPLOY_HOOK` secret + `production` environment, branch protection),
+  then the ongoing flow, a prod smoke test, and a runbook (deploy / rollback /
+  rotate-secret / health / sign-in + connect-sync triage). README fixes (the two
+  review gaps): `yiv-server/README.md` adds **`TOKEN_ENC_KEY`** to the prod-env
+  list (and the real Render host / `$PORT`); `yiv-app/README.md` replaces the
+  stale "same-origin, no build-time URL" note with the **CORS + `VITE_API_URL`**
+  cross-subdomain prod origin and the `_redirects` SPA fallback. `docs/overview.md`
+  staging moves v2.6 to **Shipped** (deployed at `yiv.toluwalase.me`);
+  `docs/deployment.md` marked **shipped** with **no divergence from
+  `decisions/0023`** (so no follow-on ADR — the one nuance, the SDK env renamed
+  `VITE_API_BASE_URL`→`VITE_API_URL`, brought the code *into* line with the ADR);
+  CLAUDE/README/the `yiv-conventions` skill describe v2.6 as shipped. **No schema
+  or API change** — data model, api-contract, and the ERD are unchanged
+  (confirmed). (The p-1101–p-1103 acceptance checks — both CI workflows' green
+  paths mirrored locally incl. the service-Postgres integration tests; the
+  `$PORT` bind proven by a real binary smoke serving `/healthz`; the prod build
+  inlining `VITE_API_URL` with the `_redirects` fallback — were verified when
+  those steps shipped. The live-hosting actions, DNS / Render / Pages / approval,
+  are operator steps in `docs/DEPLOY.md`.) **v2.6 is complete; YIV is deployed.**
+  Next is **v3 — the CLI** (`docs/future.md`), deferred.

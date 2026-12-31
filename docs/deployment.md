@@ -1,5 +1,16 @@
 # Deployment — CI/CD & hosting (v2.6)
 
+**Status: shipped** (Phase 11, `build/p-1101`–`p-1104`), with **no divergence from
+`decisions/0023`**. As built: CI on both repos (`ci.yml` — server `build/vet/test`
+against a Postgres service, app `ci/build/lint`), a gated production deploy
+(`yiv-server/.github/workflows/deploy.yml` → Render deploy hook, behind a
+manual-approval `production` environment), the Render blueprint
+(`yiv-server/render.yaml`), the `$PORT` bind (`config.go`), the SPA's `VITE_API_URL`
+base + Cloudflare Pages `_redirects`, and the operator walkthrough + runbook in
+`docs/DEPLOY.md`. One naming note: the SDK's prod base-URL env is `VITE_API_URL`
+(an earlier draft used `VITE_API_BASE_URL`; renamed to match this spec). No app
+feature and no schema change — the ERD, data model, and API contract are unchanged.
+
 How YIV ships: the hosting realization of the ADR-0008 topology, the CI/CD pipelines, and the deploy docs. Rationale: `decisions/0023` (this slice) + `decisions/0008` (topology). **No app features** — this is ops config (in the repos) + docs. The one small code change is the SPA's API base URL (below).
 
 ## Hosts
