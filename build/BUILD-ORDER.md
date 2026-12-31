@@ -8,7 +8,7 @@ Every step file carries a `**Status:**` line — one of `todo`, `in-progress`, `
 
 Each step file also ends with a `## Commit` section — a ready-to-paste commit message outlining what that step does. `next-task` surfaces it when the step finishes.
 
-The **final step of each v1/v1.5/v1.6 phase (4-8) is a docs sync** (`p-404`, `p-504`, `p-602`, `p-705`, `p-803`): reconcile `yiv-hq`'s docs, ERD, and design reference with what the phase actually built before the next phase starts, so the repo always matches the running product. (The v0 phases 0-3 shipped before this convention and have no separate sync step.)
+The **final step of each v1/v1.5/v1.6/v2 phase (4-9) is a docs sync** (`p-404`, `p-504`, `p-602`, `p-705`, `p-803`, `p-905`): reconcile `yiv-hq`'s docs, ERD, and design reference with what the phase actually built before the next phase starts, so the repo always matches the running product. (The v0 phases 0-3 shipped before this convention and have no separate sync step.)
 
 ## Phases & steps
 
@@ -59,6 +59,13 @@ The **final step of each v1/v1.5/v1.6 phase (4-8) is a docs sync** (`p-404`, `p-
 - `p-801` — Bulk endpoints (items + records)
 - `p-802` — Frontend: select-mode, action bar, undo-toast delete
 - `p-803` — Docs sync (end of Phase 8 — v1.6 shipped)
+
+### Phase 9 — The wrapped (v2)
+- `p-901` — Wrapped aggregation endpoint (`GET /api/wrapped`)
+- `p-902` — Frontend: wrapped SDK + hook, reveal shell & entry point
+- `p-903` — Frontend: the eight scenes + motion engine
+- `p-904` — Frontend: shareable card image export
+- `p-905` — Docs sync (end of Phase 9 — v2 shipped)
 
 ## How to use
 
