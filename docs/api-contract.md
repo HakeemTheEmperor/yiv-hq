@@ -146,3 +146,5 @@ POST   /api/records/{id}/attachments
 GET    /api/attachments/{id}    // dev: serves bytes; prod: 302 -> presigned S3/R2 URL
 DELETE /api/attachments/{id}    // 204
 ```
+
+There is **no attachment-reorder endpoint**: `sortOrder` is assigned at upload time and images render in that (ascending) order. The record form offers upload, progress, preview, and delete, but not reorder (`decisions/0014`).

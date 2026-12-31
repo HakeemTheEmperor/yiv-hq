@@ -117,3 +117,28 @@ The **final step of each v1 phase (4-6) is a docs sync** (`p-404`, `p-504`, `p-6
   occurredOn` invariant is written down, and the ERD already carries
   `records`/`attachments`; no divergence from ADRs 0010/0011/0013, so no new ADR.
   Next: `p-501`.
+- **2026-12-31 — Phase 5 (Records frontend, v1) complete.** Verified against the
+  real repo: `npm run build` (tsc -b + Vite) and `npm run lint` clean (only the
+  pre-existing fast-refresh/effect warnings). The `yiv` SDK gained
+  `records`/`attachments`/`editions` with an XHR `upload()` multipart+progress
+  helper, and TanStack Query hooks over them (`JournalRecord` named to avoid
+  shadowing TS `Record`), p-501. The two-surface shell (p-502): a desktop
+  masthead (brand, sections with the oxblood underline, year-as-edition with
+  `‹ ›` carets) and mobile chrome (sticky strip whose compact year fades in via
+  an IntersectionObserver once the scrolling nameplate leaves, + a flush paper
+  label-only bottom bar with the 2px oxblood mark); a shared edition context
+  scopes both surfaces; the edition picker lists the `/api/editions` window with
+  switch / start-next / backfill, and a sealed edition is read-only (the roadmap
+  drops its editing affordances). The journal reads `/api/records` reverse-chron,
+  grouped by month, filterable by kind + theme, rendering record cards with an
+  inline image strip (click → a dependency-free modal) and the "fulfilled a
+  roadmap entry" link. Record create/edit (p-503): a modal form with the
+  kind-specific `details` and the "fulfils" picker (edit mode disables
+  `kind`/`occurredOn`/the roadmap link, matching `UpdateRecordInput`), and a
+  hand-rolled dropzone (drag-drop upload, per-file progress, preview, delete).
+  **One delta from ADR 0012:** image **reorder was dropped** — the attachments
+  API has no reorder endpoint (`0011` never specified one), so images keep
+  upload order; recorded in new **ADR 0014**, with `api-contract.md`,
+  `design-system.md`, and `design/reference/components.css` (new v1 block)
+  synced to match. (No browser tool here, so the UI was verified via build +
+  lint + the data-layer behaviours, not screenshots.) Next: `p-601`.
