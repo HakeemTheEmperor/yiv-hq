@@ -139,7 +139,8 @@ textarea.input{resize:vertical;min-height:70px;line-height:1.5}
 @media (max-width:640px){.img-thumb,.img-thumb img{width:100%}.img-thumb img{height:auto;aspect-ratio:4/3}}
 
 /* Upload dropzone: drag-and-drop + file input, previews, per-file progress,
-   delete. No reorder (no server endpoint — decisions/0014); upload order kept. */
+   delete, and drag-to-reorder the thumbnails (dnd-kit, persisted via the
+   reorder endpoint — decisions/0015). */
 .dropzone{border:1px dashed var(--field-border);border-radius:var(--radius-md);padding:var(--space-5);text-align:center;cursor:pointer;background:var(--surface-page)}
 .dropzone:hover,.dropzone--over{border-color:var(--accent);background:var(--accent-soft)}
 .dz-grid{display:flex;flex-wrap:wrap;gap:12px}

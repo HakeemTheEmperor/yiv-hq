@@ -145,6 +145,11 @@ POST   /api/records/{id}/attachments
 // 201 -> Attachment
 GET    /api/attachments/{id}    // dev: serves bytes; prod: 302 -> presigned S3/R2 URL
 DELETE /api/attachments/{id}    // 204
+
+POST   /api/records/{id}/attachments/reorder
+// body: { "orderedIds": ["uuid", …] }  (a permutation of the record's attachments)
+// 200 -> { "attachments": [ /* Attachment, new order */ ] }
+//        | 400 validation (ids not an exact permutation) | 404 not_found
 ```
 
-There is **no attachment-reorder endpoint**: `sortOrder` is assigned at upload time and images render in that (ascending) order. The record form offers upload, progress, preview, and delete, but not reorder (`decisions/0014`).
+`sortOrder` is assigned at upload time (append order) and rewritten by the reorder endpoint; images always render in ascending `sortOrder`. Like upload/delete, reorder is **not** gated by the seal (`decisions/0015`).

@@ -19,7 +19,7 @@ Direction & rationale: `decisions/0006-editorial-design-system.md`. Navigation d
 
 Button (primary / secondary / ghost) · Status marker (the rings + the correction mark) · Tag (theme label) · Section header (quarter band) · Entry row · Field.
 
-v1 adds a **record card** (a record entry with an inline image strip whose thumbnails open in a dependency-free modal, plus the "fulfilled a roadmap entry" link) for the journal, a hand-rolled **dropzone** (drag-and-drop upload, per-file progress, preview, delete — no reorder; images keep upload order, `decisions/0014`), and the navigation components — the **masthead** (desktop), the **paper bottom bar** (mobile, label-only + oxblood correction mark), and the **edition picker** (the creatable `window` from `/api/editions`; sealed editions read-only) — all built on the same tokens. Reference: the v1 navigation mock linked above, and the v1 CSS in `design/reference/components.css`.
+v1 adds a **record card** (a record entry with an inline image strip whose thumbnails open in a dependency-free modal, plus the "fulfilled a roadmap entry" link) for the journal, a hand-rolled **dropzone** (drag-and-drop upload, per-file progress, preview, delete, and **drag-to-reorder** the thumbnails — persisted via the reorder endpoint, `decisions/0015`), and the navigation components — the **masthead** (desktop), the **paper bottom bar** (mobile, label-only + oxblood correction mark), and the **edition picker** (the creatable `window` from `/api/editions`; sealed editions read-only) — all built on the same tokens. Reference: the v1 navigation mock linked above, and the v1 CSS in `design/reference/components.css`.
 
 ## How `yiv-app` consumes it
 

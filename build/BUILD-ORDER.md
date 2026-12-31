@@ -42,6 +42,7 @@ The **final step of each v1 phase (4-6) is a docs sync** (`p-404`, `p-504`, `p-6
 - `p-502` — App shell, navigation, year switcher & journal view
 - `p-503` — Record create/edit + image upload UI
 - `p-504` — Docs sync (end of Phase 5)
+- `p-505` — Attachment reorder (endpoint + dropzone) — follow-on after the sync; re-syncs its own docs
 
 ### Phase 6 — Ship (v1)
 - `p-601` — States, responsive, R2 wiring, run & deploy
@@ -142,3 +143,16 @@ The **final step of each v1 phase (4-6) is a docs sync** (`p-404`, `p-504`, `p-6
   `design-system.md`, and `design/reference/components.css` (new v1 block)
   synced to match. (No browser tool here, so the UI was verified via build +
   lint + the data-layer behaviours, not screenshots.) Next: `p-601`.
+- **2026-12-31 — p-505 (attachment reorder) done.** A follow-on after the
+  Phase 5 sync, reversing the one gap in ADR 0014. Added
+  `POST /api/records/{id}/attachments/reorder` → `200 { attachments }` in the new
+  order: `store.ReorderAttachments` renumbers `sort_order` via one
+  `unnest … with ordinality` update, and `AttachmentService.Reorder` checks
+  ownership + that `orderedIds` is a permutation (not seal-gated, like
+  upload/delete). `go build`/`vet`/`test` clean (new unit test covers the
+  renumber + bad-set/duplicate/not-found). The dropzone's thumbnail strip is now
+  dnd-kit sortable over `yiv.attachments.reorder` + `useReorderAttachments`
+  (optimistic, resync-from-response, revert-on-error); `npm run build`/`lint`
+  clean. Recorded in **ADR 0015** (supersedes the reorder part of 0014); the
+  contract, design-system doc, and `design/reference/components.css` re-synced.
+  Next: `p-601`.
