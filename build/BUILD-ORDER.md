@@ -156,3 +156,16 @@ The **final step of each v1 phase (4-6) is a docs sync** (`p-404`, `p-504`, `p-6
   clean. Recorded in **ADR 0015** (supersedes the reorder part of 0014); the
   contract, design-system doc, and `design/reference/components.css` re-synced.
   Next: `p-601`.
+- **2026-12-31 — Phase 5 verified (end-phase), p-505 included.** Re-ran the
+  acceptance checks against the real repos, not the Status lines: `go build` /
+  `go vet` / `go test ./...` clean (service tests incl. the reorder renumber +
+  bad-set/duplicate/not-found paths); `npm run build` clean and `npm run lint`
+  at the 4 known pre-existing warnings. Present and wired: the SDK's
+  `records`/`attachments`/`editions` + `upload()` + `reorder`, the hooks
+  (`useRecords`/`useEditions`/`useCreateRecord`/`useUploadAttachment`/
+  `useReorderAttachments`/`useCreateEdition`), the shell/journal/form components
+  (`app/edition`, `AppShell`, `EditionPicker`, `Journal`, `RecordCard`,
+  `RecordForm`, `Dropzone`) wired through `App.tsx`, and every v1 server route
+  including `POST /api/records/{id}/attachments/reorder`. Docs carry no stale
+  "no reorder" references (ADR 0014 superseded by 0015). Phase 5 is done; ready
+  for Phase 6. Next: `p-601`.
