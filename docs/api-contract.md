@@ -1,6 +1,6 @@
-# API contract (v0 roadmap + v1 records + v1.5 GitHub sync)
+# API contract (v0 roadmap + v1 records + v1.5 GitHub sync + v1.6 bulk ops)
 
-The exact HTTP contract between `yiv-app` and `yiv-server`, so each can be built independently. The v0 roadmap endpoints are below; the v1 editions, records, and attachments endpoints and the v1.5 GitHub-sync endpoints are in the later sections. Endpoint list and rationale: `roadmap-module.md`; model fields: `data-model.md`.
+The exact HTTP contract between `yiv-app` and `yiv-server`, so each can be built independently. The v0 roadmap endpoints are below; the v1 editions, records, and attachments endpoints, the v1.5 GitHub-sync endpoints, and the v1.6 bulk-operation endpoints are in the later sections. Endpoint list and rationale: `roadmap-module.md`; model fields: `data-model.md`.
 
 ## Conventions
 
@@ -186,3 +186,37 @@ POST   /api/github/sync
 ```
 
 Sync pulls the year's **merged + open pull requests** and upserts them as `source='github'` records, dedup by `(repo, prNumber)`: refresh GitHub-owned fields, preserve the user's additions, never delete, never touch manual rows (`data-model.md` → v1.5; `decisions/0017`). A `60s` per-user cooldown guards the rate; a GitHub `401` marks the connection needs-reconnect.
+
+## Bulk operations (v1.6)
+
+Per-operation bulk endpoints over the existing item/record data — **no schema change** (`decisions/0020`; spec `docs/bulk-operations.md`). Same conventions; all require a session. A selection is a list of `ids` **xor** a `filter` ("select all matching"), both scoped to the user and the viewed year.
+
+```jsonc
+// Result (every bulk endpoint)
+{ "done": 32, "skipped": [ { "id": "uuid", "reason": "sealed" } ] }
+```
+
+```jsonc
+POST /api/items/bulk-delete
+// body: { "ids": ["uuid", ...] }  XOR  { "filter": { "quarter"?, "themeId"?, "status"? }, "year"? }
+// 200 -> Result   (partial success: rows in a sealed edition are skipped + reported)
+
+POST /api/items/bulk-status
+// body: { "ids": ["uuid", ...], "status": "planned|in_progress|done|dropped" }
+// 200 -> Result   (all-or-nothing)
+
+POST /api/items/bulk-theme
+// body: { "ids": ["uuid", ...], "themeId": 3 }
+// 200 -> Result   (all-or-nothing)
+
+POST /api/records/bulk-delete
+// body: { "ids": ["uuid", ...] }  XOR  { "filter": { "kind"?, "themeId"?, "source"? }, "year"? }
+// 200 -> Result   (partial success; attachment blobs are best-effort cleaned up)
+
+POST /api/records/bulk-theme
+// body: { "ids": ["uuid", ...], "themeId": 3 }
+// 200 -> Result   (all-or-nothing)
+```
+
+- **Delete** is partial success: it deletes the mutable rows and lists the ones it skipped (`reason:"sealed"`); it deletes `source='github'` rows too (they re-appear on the next sync — the app warns first). Record delete collects attachment storage keys first, deletes rows in one transaction (attachments cascade), then best-effort deletes the blobs.
+- **Mutations** (set-status, re-theme) are all-or-nothing: a selected row that is not the user's → `403 forbidden`; any row in a sealed edition → `409 sealed`; nothing is written.

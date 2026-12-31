@@ -1,4 +1,4 @@
-# Data model (v0 roadmap + v1 records + v1.5 GitHub sync)
+# Data model (v0 roadmap + v1 records + v1.5 GitHub sync + v1.6 bulk ops)
 
 The authoritative schema. The v0 roadmap module is below; the v1 record side (records, attachments), the edition year-model, and the v1.5 `github_connections` table are in the later sections. Diagram: `diagrams/yiv-schema.drawio` (includes the v1 + v1.5 tables). Rationale: `decisions/0004-roadmap-data-model.md` (roadmap), `0010`/`0011` (records, image storage), `0013` (editions), `0017`/`0018` (GitHub sync + token storage).
 
@@ -336,3 +336,7 @@ A synced contribution is a **`records` row**, not a new table: `kind='contributi
 - a new PR **inserts**; an existing github row has its GitHub-owned fields (`title`, `url`, `details.state`, `occurred_on`) **refreshed** while the user's additions (`description`, `theme`, the fulfils link, attachments) are preserved;
 - a PR unchanged since last sync is **skipped**; sync **never deletes** and never touches `source='manual'` rows;
 - a synced record is an **append**, allowed even on a sealed edition (`decisions/0013`).
+
+## v1.6 — bulk operations (no schema change)
+
+v1.6 adds **no tables, columns, or indexes** — bulk delete / set-status / re-theme operate over the existing `roadmap_items` and `records` rows (`decisions/0020`). Deletion is a hard delete (there is no soft-delete / `deleted_at`); the only change relative to the single-row paths is that it runs over a set. The diagram (`diagrams/yiv-schema.drawio`) is therefore unchanged for v1.6.

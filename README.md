@@ -22,7 +22,7 @@ This repo holds everything that isn't application code: decisions, docs, diagram
 
 ## Status
 
-**v1.5 is shipped**: the **roadmap module** (v0 — see `docs/roadmap-module.md`), the **record side** (v1 — a chronological journal of jobs / contributions / projects with image uploads, editions, and the record→roadmap "fulfils" link), and **GitHub sync** (v1.5 — opt-in connect, then a per-edition "Sync {year}" that pulls your merged/open pull requests into the journal; see `docs/github-sync.md`). The wrapped (v2) is designed for but deferred; `docs/overview.md` has the staging.
+**v1.6 is shipped**: the **roadmap module** (v0 — see `docs/roadmap-module.md`), the **record side** (v1 — a chronological journal of jobs / contributions / projects with image uploads, editions, and the record→roadmap "fulfils" link), **GitHub sync** (v1.5 — opt-in connect, then a per-edition "Sync {year}" that pulls your merged/open pull requests into the journal; see `docs/github-sync.md`), and **bulk operations** (v1.6 — multi-select on the roadmap and journal: bulk delete with a confirm + undo toast, set-status / re-theme for items, re-theme for records; see `docs/bulk-operations.md`). The wrapped (v2) is designed for but deferred; `docs/overview.md` has the staging.
 
 ## Design & mockups (live artifacts)
 

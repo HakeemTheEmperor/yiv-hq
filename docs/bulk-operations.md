@@ -1,6 +1,6 @@
 # Bulk operations (v1.6 spec)
 
-**Status:** planned (v1.6) — the slice after v1.5, before v2. Select many items or records and act on them at once, so cleaning up or re-tagging a year isn't a one-by-one slog. Rationale: `decisions/0020`.
+**Status:** **shipped** (v1.6) — the slice after v1.5, before v2. Select many items or records and act on them at once, so cleaning up or re-tagging a year isn't a one-by-one slog. Rationale: `decisions/0020`; endpoints in `docs/api-contract.md` → "Bulk operations (v1.6)"; built in `p-801` (backend), `p-802` (frontend). The build followed `decisions/0020` as written — no new ADR.
 
 ## Goal
 

@@ -19,11 +19,11 @@ YIV is built in slices so each is usable on its own.
 | **v0** | The **roadmap module**: plan the year by quarter, add/edit/move items, log updates, see slips. | **Shipped** |
 | **v1** | The **record side**: a chronological **journal** of jobs / contributions / projects with image uploads, a year/**edition** switcher scoping both surfaces, and the record→roadmap "fulfils" link. | **Shipped** |
 | **v1.5** | **GitHub sync**: opt-in connect, then a per-edition "Sync {year}" that pulls your merged/open pull requests into the journal as contribution records. | **Shipped** (`docs/github-sync.md`) |
-| v1.6 | **Bulk operations**: multi-select on the roadmap and journal — bulk delete (confirm + undo), set-status / re-theme for items, re-theme for records. | Planned — **next** (`docs/bulk-operations.md`) |
-| v2 | The **wrapped**: the animated year-end reveal, computed from the record + roadmap. | Specced, deferred (`docs/wrapped-spec.md`) |
+| **v1.6** | **Bulk operations**: multi-select on the roadmap and journal — bulk delete (confirm + undo toast), set-status / re-theme for items, re-theme for records. | **Shipped** (`docs/bulk-operations.md`) |
+| v2 | The **wrapped**: the animated year-end reveal, computed from the record + roadmap. | Specced, deferred — **next** (`docs/wrapped-spec.md`) |
 | v3 | A **CLI** (git × GitHub model): fast terminal capture — `yiv roadmap add`, `yiv journal add`, new editions — against the same API. | Idea, deferred (`docs/future.md`) |
 
-v0–v1.5 ship the *recorder* — the roadmap, the journal, and GitHub sync that fills the open-source trail. **v1.6 (bulk operations) is next**, then v2 (the wrapped), which can wait — there's no full year of data to wrap until December anyway. Scheduled sync and private contributions remain future work (`docs/github-sync.md`, `docs/future.md`).
+v0–v1.6 ship the *recorder* — the roadmap, the journal, GitHub sync that fills the open-source trail, and the bulk clean-up/re-tag tools over both surfaces. **v2 (the wrapped) is next**, and can wait — there's no full year of data to wrap until December anyway. Scheduled sync and private contributions remain future work (`docs/github-sync.md`, `docs/future.md`).
 
 ## The pieces
 

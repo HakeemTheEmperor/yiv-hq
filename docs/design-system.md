@@ -21,6 +21,8 @@ Button (primary / secondary / ghost) · Status marker (the rings + the correctio
 
 v1 adds a **record card** (a record entry with an inline image strip whose thumbnails open in a dependency-free modal, plus the "fulfilled a roadmap entry" link) for the journal, a hand-rolled **dropzone** (drag-and-drop upload, per-file progress, preview, delete, and **drag-to-reorder** the thumbnails — persisted via the reorder endpoint, `decisions/0015`), and the navigation components — the **masthead** (desktop), the **paper bottom bar** (mobile, label-only + oxblood correction mark), and the **edition picker** (the creatable `window` from `/api/editions`; sealed editions read-only) — all built on the same tokens. Reference: the v1 navigation mock linked above, and the v1 CSS in `design/reference/components.css`.
 
+v1.6 adds the **select-mode** affordances for bulk operations (`decisions/0020`): a **checkbox + accent "selected" outline** on the entry row and record card, a sticky **selection bar** (the count, select-all-matching / clear, the re-theme and set-status pickers — hidden on a sealed edition — delete, and done) in a raised-surface pill, a dependency-free **confirm dialog** (used before a destructive bulk delete, carrying the count and the synced-reappear caveat), and a bottom **toast** (the undo countdown for a deferred delete, and the self-dismissing result notice). All token-driven; no new dependency.
+
 ## How `yiv-app` consumes it
 
 Compile `design/tokens.json` to CSS custom properties (light under `:root`/`[data-theme="light"]`, dark under `[data-theme="dark"]`), add the fluid type utilities, and build the six components as React components. The roadmap spread is already the reference layout for desktop and mobile.
