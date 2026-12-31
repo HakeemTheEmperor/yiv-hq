@@ -1,6 +1,6 @@
 # YIV build order
 
-The **total** build order across `yiv-server` and `yiv-app`, as numbered steps grouped into phases. Each step is a file `build/p-<NNN>.md`. The hundreds digit is the phase: `p-0xx` = phase 0, `p-1xx` = phase 1, and so on (phase 10 uses `p-10xx`).
+The **total** build order across `yiv-server` and `yiv-app`, as numbered steps grouped into phases. Each step is a file `build/p-<NNN>.md`. The hundreds digit is the phase: `p-0xx` = phase 0, `p-1xx` = phase 1, and so on (phase 10 uses `p-10xx`, phase 11 `p-11xx`).
 
 ## Status convention
 
@@ -8,7 +8,7 @@ Every step file carries a `**Status:**` line — one of `todo`, `in-progress`, `
 
 Each step file also ends with a `## Commit` section — a ready-to-paste commit message outlining what that step does. `next-task` surfaces it when the step finishes.
 
-The **final step of each v1/v1.5/v1.6/v2/v2.5 phase (4-10) is a docs sync** (`p-404`, `p-504`, `p-602`, `p-705`, `p-803`, `p-905`, `p-1004`): reconcile `yiv-hq`'s docs, ERD, and design reference with what the phase actually built before the next phase starts, so the repo always matches the running product. (The v0 phases 0-3 shipped before this convention and have no separate sync step.)
+The **final step of each v1/v1.5/v1.6/v2/v2.5/v2.6 phase (4-11) is a docs sync** (`p-404`, `p-504`, `p-602`, `p-705`, `p-803`, `p-905`, `p-1004`, `p-1104`): reconcile `yiv-hq`'s docs, ERD, and design reference with what the phase actually built before the next phase starts, so the repo always matches the running product. (The v0 phases 0-3 shipped before this convention and have no separate sync step.)
 
 ## Phases & steps
 
@@ -73,6 +73,12 @@ The **final step of each v1/v1.5/v1.6/v2/v2.5 phase (4-10) is a docs sync** (`p-
 - `p-1002` — Favicon, app icon & PWA manifest
 - `p-1003` — Brand on the wrapped (cover, card & export)
 - `p-1004` — Docs sync (end of Phase 10 — v2.5 shipped)
+
+### Phase 11 — Deployment (v2.6)
+- `p-1101` — CI workflows (both repos)
+- `p-1102` — API deploy (Render) + gated CD
+- `p-1103` — SPA deploy (Cloudflare Pages) + CORS / base-URL
+- `p-1104` — Deploy docs, runbook & README fixes (end of Phase 11 — v2.6 shipped)
 
 ## How to use
 
