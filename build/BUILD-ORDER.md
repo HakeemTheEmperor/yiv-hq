@@ -257,3 +257,21 @@ The **final step of each v1/v1.5/v1.6/v2 phase (4-9) is a docs sync** (`p-404`, 
   `npm run build`/`lint` clean — were verified when those steps shipped.)
   **v2 is complete; the wrapped is shipped.** Next: **v3 — the CLI**
   (`docs/future.md`), deferred.
+- **2026-12-31 — Phase 9 (the wrapped, v2) verified (end-phase).** Re-ran the
+  acceptance checks against the real repos, not the Status lines. yiv-server:
+  `go build ./...` / `go vet ./...` clean; the wrapped unit **and** integration
+  tests pass force-run (`go test -count=1 -run Wrapped`), covering future
+  short-circuit, nothing/quieter/full at the thresholds, per-scene visibility,
+  theme shares + inheritance, chips dedupe, and the plan completion; the
+  `store`/`service`/`web` wrapped files are present and `GET /api/wrapped` is
+  wired under `requireUser` (p-901, also exercised live in its own step).
+  yiv-app: `npm run build` (tsc + Vite) clean and `npm run lint` at the 5 known
+  pre-existing warnings; `Wrapped.tsx` + `useCountUp.ts` + `shareCard.ts` +
+  `Wrapped.module.css` present, with `yiv.wrapped.get` / `useWrapped` and the
+  "Wrapped" entry point wired (p-902–p-904). yiv-hq docs: api-contract carries
+  the `GET /api/wrapped` section, overview staging shows v2 **Shipped**,
+  data-model records "v2 — no schema change" (ERD unchanged), and
+  wrapped-spec/CLAUDE/README/skill/design-system describe the wrapped as shipped
+  (p-905). All five steps `done` and passing. **Phase 9 is complete — the build
+  order (v0 → v2) is finished.** Next is **v3 — the CLI** (`docs/future.md`),
+  deferred, with no `p-NNN` steps authored yet.
