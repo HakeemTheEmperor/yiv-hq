@@ -1,6 +1,6 @@
 # GitHub sync (v1.5 spec)
 
-**Status:** next (v1.5). The feature that turns YIV from a manual journal into something that fills itself — pulling your open-source pull-request trail from GitHub into the record side.
+**Status:** **Shipped** (v1.5) — built in `p-701`…`p-705`. The feature that turns YIV from a manual journal into something that fills itself — pulling your open-source pull-request trail from GitHub into the record side. Flow mechanics as built: `decisions/0019`. Scheduled sync and private contributions remain future (`docs/future.md`).
 
 ## Goal
 
@@ -55,25 +55,35 @@ The dedup index only guards `source='github'` rows, which gives a clean rule: **
 
 ## API surface (v1.5)
 
+As shipped (exact shapes in `docs/api-contract.md` → GitHub sync; flow in `decisions/0019`):
+
 ```
-GET    /api/github/connection     -> { connected, scopes, lastSyncedAt, status }
-POST   /api/github/connect        -> starts the OAuth connect (callback stores the token)
-DELETE /api/github/connection     -> disconnect (delete token, best-effort revoke)
-POST   /api/github/sync           -> body { year }; runs SyncYear; 200 { added, updated, skipped }
-                                     | 409 needs_reconnect | 429 cooldown
+GET    /api/github/connection  -> { connected, scopes, githubLogin, lastSyncedAt, status }
+                                  status: disconnected | connected | needs_reconnect
+POST   /api/github/connect     -> { authorizeUrl }  (the SPA navigates there; the shared
+                                  /auth/github/callback stores the token, told apart from
+                                  sign-in by a connect-state cookie)
+DELETE /api/github/connection  -> 204  disconnect (delete token, best-effort revoke)
+POST   /api/github/sync        -> body { year }; runs SyncYear; 200 { added, updated, skipped }
+                                  | 404 not_found (no such edition) | 409 needs_reconnect | 429 cooldown
 ```
+
+- **`skipped`** counts PRs whose synced record already matched (a no-op re-sync).
+- **`GITHUB_GRAPHQL_ENDPOINT`** overrides the GraphQL endpoint (GitHub Enterprise / tests); empty uses GitHub's default.
 
 ## Schema addition
 
+As built in migration `0004_github_connections.sql` (`github_login` is `NOT NULL` — the account is known at connect time):
+
 ```sql
 create table github_connections (
-    user_id       uuid        primary key references users(id) on delete cascade,
-    token_enc     bytea       not null,          -- AES-GCM ciphertext (nonce prepended)
-    scopes        text        not null default '',
-    github_login  text,                          -- the connected account, for display
+    user_id        uuid        primary key references users(id) on delete cascade,
+    token_enc      bytea       not null,          -- AES-256-GCM ciphertext (nonce prepended)
+    scopes         text        not null default '',
+    github_login   text        not null,          -- the connected account, for display
     last_synced_at timestamptz,
-    last_error    text,
-    connected_at  timestamptz not null default now()
+    last_error     text,                           -- last failure; non-null ⇒ needs-reconnect
+    connected_at   timestamptz not null default now()
 );
 ```
 

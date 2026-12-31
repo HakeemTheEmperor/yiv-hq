@@ -49,6 +49,12 @@
         <mxCell id="e_records_attachments" value="has" style="edgeStyle=entityRelationEdgeStyle;rounded=0;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;strokeColor=#D85A30;strokeWidth=2;fontColor=#D85A30;fontSize=11;" edge="1" parent="1" source="records" target="attachments">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
+        <mxCell id="github_connections" value="&lt;b&gt;github_connections&lt;/b&gt;  &lt;font color=&quot;#8c8068&quot;&gt;(v1.5)&lt;/font&gt;&lt;hr size=&quot;1&quot;&gt;user_id uuid (PK, FK)&lt;br&gt;token_enc bytea&lt;br&gt;scopes text&lt;br&gt;github_login text&lt;br&gt;last_synced_at timestamptz&lt;br&gt;last_error text&lt;br&gt;connected_at timestamptz" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;spacingRight=10;spacingTop=6;fillColor=#f3eee4;strokeColor=#8c8068;fontColor=#201c17;fontSize=12;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="820" y="40" width="250" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="e_users_github" value="connects (1—1)" style="edgeStyle=entityRelationEdgeStyle;rounded=0;html=1;startArrow=ERone;startFill=0;endArrow=ERone;endFill=0;strokeColor=#185FA5;strokeWidth=2;fontColor=#185FA5;fontSize=11;" edge="1" parent="1" source="users" target="github_connections">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>

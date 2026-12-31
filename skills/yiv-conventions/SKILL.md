@@ -36,4 +36,4 @@ Editorial / almanac. Tokens: `yiv-hq/design/tokens.json`.
 
 - Record significant choices as an ADR in `yiv-hq/decisions/` (append-only; supersede, don't rewrite).
 - Keep `docs/data-model.md`, `diagrams/yiv-schema.drawio`, and `design/tokens.json` in step with reality.
-- v1 is shipped (roadmap + journal of records + image uploads + editions); GitHub sync (v1.5) and the wrapped (v2) are deferred but designed for.
+- v1.5 is shipped (roadmap + journal of records + image uploads + editions + GitHub sync: opt-in connect, per-edition "Sync {year}" pulling PRs into the journal); the wrapped (v2) is deferred but designed for.

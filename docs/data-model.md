@@ -1,6 +1,6 @@
-# Data model (v0 roadmap + v1 records)
+# Data model (v0 roadmap + v1 records + v1.5 GitHub sync)
 
-The authoritative schema. The v0 roadmap module is below; the v1 record side (records, attachments) and the edition year-model are in the later sections. Diagram: `diagrams/yiv-schema.drawio` (includes the v1 tables). Rationale: `decisions/0004-roadmap-data-model.md` (roadmap), `0010`/`0011` (records, image storage), `0013` (editions).
+The authoritative schema. The v0 roadmap module is below; the v1 record side (records, attachments), the edition year-model, and the v1.5 `github_connections` table are in the later sections. Diagram: `diagrams/yiv-schema.drawio` (includes the v1 + v1.5 tables). Rationale: `decisions/0004-roadmap-data-model.md` (roadmap), `0010`/`0011` (records, image storage), `0013` (editions), `0017`/`0018` (GitHub sync + token storage).
 
 ```
 users ──< roadmaps ──< roadmap_items ──< item_updates
@@ -301,3 +301,38 @@ type Attachment struct {
 - `theme_id`, if set, references an `is_active` theme.
 - Attachments: JPEG/PNG/WebP only, ≤10 MB each, ≤12 per record; EXIF stripped, width/height captured on upload (`decisions/0011`).
 - A record's edition must not be `sealed` for edits/deletes; appends (new records) stay allowed on a sealed edition (`decisions/0013`).
+
+## v1.5 — GitHub connection
+
+The stored GitHub link that powers on-demand contribution sync. One row per user; the OAuth token is encrypted app-side (AES-256-GCM, `TOKEN_ENC_KEY`, nonce-prefixed) and stored as `bytea` — never plaintext in SQL or logs. Rationale: `decisions/0017` (sync), `0018` (connection + token). Added in migration `0004_github_connections.sql`.
+
+```sql
+create table github_connections (
+    user_id        uuid        primary key references users(id) on delete cascade,
+    token_enc      bytea       not null,          -- AES-256-GCM ciphertext (nonce prepended)
+    scopes         text        not null default '',
+    github_login   text        not null,          -- the connected account, for display
+    last_synced_at timestamptz,
+    last_error     text,                           -- last sync failure; non-null ⇒ needs-reconnect
+    connected_at   timestamptz not null default now()
+);
+```
+
+### Go type (sketch)
+```go
+type GitHubConnection struct {
+    UserID       string
+    TokenEnc     []byte          // sealed; decrypted in-process only at sync time
+    Scopes       string
+    GitHubLogin  string
+    LastSyncedAt *time.Time
+    LastError    *string
+    ConnectedAt  time.Time
+}
+```
+
+### Synced records — upsert & dedup
+A synced contribution is a **`records` row**, not a new table: `kind='contribution'`, `source='github'`, `details={repo,prNumber,state}`, `occurred_on` = the merge date for a merged PR else the created date. `SyncYear(userID, year)` upserts by `(repo, prNumber)` via the **partial unique index on `records`** (`(details->>'repo', details->>'prNumber') where source='github' and kind='contribution'`):
+- a new PR **inserts**; an existing github row has its GitHub-owned fields (`title`, `url`, `details.state`, `occurred_on`) **refreshed** while the user's additions (`description`, `theme`, the fulfils link, attachments) are preserved;
+- a PR unchanged since last sync is **skipped**; sync **never deletes** and never touches `source='manual'` rows;
+- a synced record is an **append**, allowed even on a sealed edition (`decisions/0013`).

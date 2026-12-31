@@ -1,6 +1,6 @@
-# API contract (v0 roadmap + v1 records)
+# API contract (v0 roadmap + v1 records + v1.5 GitHub sync)
 
-The exact HTTP contract between `yiv-app` and `yiv-server`, so each can be built independently. The v0 roadmap endpoints are below; the v1 editions, records, and attachments endpoints are in the later sections. Endpoint list and rationale: `roadmap-module.md`; model fields: `data-model.md`.
+The exact HTTP contract between `yiv-app` and `yiv-server`, so each can be built independently. The v0 roadmap endpoints are below; the v1 editions, records, and attachments endpoints and the v1.5 GitHub-sync endpoints are in the later sections. Endpoint list and rationale: `roadmap-module.md`; model fields: `data-model.md`.
 
 ## Conventions
 
@@ -8,7 +8,7 @@ The exact HTTP contract between `yiv-app` and `yiv-server`, so each can be built
 - **JSON casing: camelCase** on the wire (Go maps `target_quarter` ↔ `targetQuarter`).
 - **Auth:** a signed session cookie (`decisions/0005`, `0008`). Requests send `credentials: 'include'`. Unauthenticated `/api/*` → `401`.
 - **CORS:** the API allows the app origin with `credentials: true` (dev via Vite proxy; prod via the app subdomain). See `decisions/0008`.
-- **Errors:** non-2xx returns `{ "error": { "code": "string", "message": "string" } }`. Codes: `unauthorized`, `not_found`, `validation`, `forbidden`, `conflict`, `sealed`, `internal`.
+- **Errors:** non-2xx returns `{ "error": { "code": "string", "message": "string" } }`. Codes: `unauthorized`, `not_found`, `validation`, `forbidden`, `conflict`, `sealed`, `needs_reconnect`, `cooldown`, `internal`.
 - **Ownership:** every `/api/*` handler scopes to the session user; another user's resource → `404` (not `403`, to avoid leaking existence).
 
 ## Resource shapes
@@ -153,3 +153,36 @@ POST   /api/records/{id}/attachments/reorder
 ```
 
 `sortOrder` is assigned at upload time (append order) and rewritten by the reorder endpoint; images always render in ascending `sortOrder`. Like upload/delete, reorder is **not** gated by the seal (`decisions/0015`).
+
+## GitHub sync (v1.5)
+
+Opt-in, per-edition contribution sync (`decisions/0017`, `0018`; flow `0019`). Same conventions (camelCase, cookie auth, `{ error }` envelope). All four require a session.
+
+```jsonc
+// Connection
+{ "connected": true, "scopes": "read:user", "githubLogin": "octocat",
+  "lastSyncedAt": "RFC3339" | null,
+  "status": "disconnected|connected|needs_reconnect" }
+```
+
+```jsonc
+GET    /api/github/connection
+// 200 -> Connection   (connected:false + status:"disconnected" when none)
+
+POST   /api/github/connect
+// 200 -> { "authorizeUrl": "https://github.com/login/oauth/authorize?..." }
+// The SPA navigates there; GitHub returns to /auth/github/callback, which
+// stores the token (connect is distinguished from sign-in by a state cookie —
+// decisions/0019). No scope widening beyond read:user.
+
+DELETE /api/github/connection
+// 204   disconnect (delete the row, best-effort revoke at GitHub); idempotent
+
+POST   /api/github/sync
+// body: { "year": 2027 }   (the viewed edition; must already exist)
+// 200 -> { "added": 1, "updated": 2, "skipped": 5 }
+//        | 404 not_found (no such edition) | 409 needs_reconnect (not connected,
+//          or GitHub rejected the token) | 429 cooldown (synced too recently)
+```
+
+Sync pulls the year's **merged + open pull requests** and upserts them as `source='github'` records, dedup by `(repo, prNumber)`: refresh GitHub-owned fields, preserve the user's additions, never delete, never touch manual rows (`data-model.md` → v1.5; `decisions/0017`). A `60s` per-user cooldown guards the rate; a GitHub `401` marks the connection needs-reconnect.
