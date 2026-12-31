@@ -20,6 +20,7 @@ YIV is built in slices so each is usable on its own.
 | **v1** | The **record side**: a chronological **journal** of jobs / contributions / projects with image uploads, a year/**edition** switcher scoping both surfaces, and the record→roadmap "fulfils" link. | **Shipped** |
 | v1.5 | **GitHub auto-sync**: pull contributions from the GitHub API so they log themselves. | Designed, deferred — **next** (`docs/github-sync.md`) |
 | v2 | The **wrapped**: the animated year-end reveal, computed from the record + roadmap. | Specced, deferred |
+| v3 | A **CLI** (git × GitHub model): fast terminal capture — `yiv roadmap add`, `yiv journal add`, new editions — against the same API. | Idea, deferred (`docs/future.md`) |
 
 v0 and v1 ship the *recorder* — the roadmap and the journal — not the sync engine or the wrapped. Those benefit from not being rushed, and there's no full year of data to wrap until December anyway. **v1.5 (GitHub sync) is next.**
 
