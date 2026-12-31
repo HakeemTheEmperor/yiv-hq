@@ -22,7 +22,7 @@ This repo holds everything that isn't application code: decisions, docs, diagram
 
 ## Status
 
-v0 scope is the **roadmap module only** — see `docs/roadmap-module.md`. The record side (jobs / contributions / projects), GitHub auto-sync, image uploads, and the wrapped are designed for but deferred; `docs/overview.md` has the staging.
+**v1 is shipped**: the **roadmap module** (v0 — see `docs/roadmap-module.md`) plus the **record side** — a chronological journal of jobs / contributions / projects with image uploads, editions, and the record→roadmap "fulfils" link. GitHub auto-sync (v1.5) and the wrapped (v2) are designed for but deferred; `docs/overview.md` has the staging.
 
 ## Design & mockups (live artifacts)
 

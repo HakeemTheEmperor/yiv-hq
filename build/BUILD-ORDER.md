@@ -169,3 +169,22 @@ The **final step of each v1 phase (4-6) is a docs sync** (`p-404`, `p-504`, `p-6
   including `POST /api/records/{id}/attachments/reorder`. Docs carry no stale
   "no reorder" references (ADR 0014 superseded by 0015). Phase 5 is done; ready
   for Phase 6. Next: `p-601`.
+- **2026-12-31 — Phase 6 (Ship v1) complete. v1 shipped.** Verified against the
+  real repos. p-601: object storage is a config choice (`STORAGE_BACKEND=s3`,
+  AWS S3 / R2 / MinIO via `S3_ENDPOINT`), documented in the server README +
+  `.env.example`; `local` is the dev default. `make seed` now copies a committed
+  sample JPEG into the local blob store and loads records (a job, a project, and
+  an OSS contribution that fulfils the slipped item and carries the image).
+  Exercised live on a throwaway Postgres: `go test ./...` incl. the gated
+  integration round-trips passed; a running server applied migrations, `make
+  seed` loaded cleanly, `GET /api/records` returned the 3 records reverse-chron
+  with the contribution's `roadmapItemId` + 1 attachment, `GET
+  /api/attachments/{id}` streamed the image (200 `image/jpeg`, bytes identical),
+  and an unauthenticated request got 401. (The `s3` path is configured +
+  documented but must be exercised with real creds outside CI.) p-602 (this
+  docs sync): overview staging now shows v0 **and** v1 shipped with v1.5 next;
+  `yiv-hq` CLAUDE.md / README / the `yiv-conventions` skill no longer say
+  "v0 only"; data-model, api-contract (incl. editions + attachment reorder),
+  the ERD (`records`/`attachments` + FKs), and `design/reference` all match the
+  shipped code. **v1 is complete.** Next: **v1.5 — GitHub sync**
+  (`docs/github-sync.md`).

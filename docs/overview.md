@@ -16,12 +16,12 @@ YIV is built in slices so each is usable on its own.
 
 | Slice | Scope | Status |
 |---|---|---|
-| **v0** | The **roadmap module**: plan the year by quarter, add/edit/move items, log updates, see slips. | In build |
-| v1 | The **record side**: jobs / contributions / projects, with image uploads (the journal feel). | Planned — specced (`build/p-4xx`–`p-6xx`) |
-| v1.5 | **GitHub auto-sync**: pull contributions from the GitHub API so they log themselves. | Designed, deferred |
+| **v0** | The **roadmap module**: plan the year by quarter, add/edit/move items, log updates, see slips. | **Shipped** |
+| **v1** | The **record side**: a chronological **journal** of jobs / contributions / projects with image uploads, a year/**edition** switcher scoping both surfaces, and the record→roadmap "fulfils" link. | **Shipped** |
+| v1.5 | **GitHub auto-sync**: pull contributions from the GitHub API so they log themselves. | Designed, deferred — **next** (`docs/github-sync.md`) |
 | v2 | The **wrapped**: the animated year-end reveal, computed from the record + roadmap. | Specced, deferred |
 
-v0 deliberately ships the *recorder*, not the sync engine or the wrapped — those benefit from not being rushed, and there's no full year of data to wrap until December anyway.
+v0 and v1 ship the *recorder* — the roadmap and the journal — not the sync engine or the wrapped. Those benefit from not being rushed, and there's no full year of data to wrap until December anyway. **v1.5 (GitHub sync) is next.**
 
 ## The pieces
 

@@ -21,7 +21,7 @@ YIV is a year-recorder: it logs work (jobs, open-source contributions, projects 
 - A move updates the item **and** inserts a change row in `item_updates` in one transaction; notes are `kind='note'` rows. This timeline is what the wrapped mines.
 - IDs are Go `string`; cast `id::text` in selects and `$n::uuid` for id params.
 - API contract: `docs/api-contract.md` (camelCase JSON, `{ error: { code, message } }` envelope).
-- v1 (planned): a unified `records` table (job/contribution/project, `details` JSONB) + `attachments`, a chronological **journal**, a top-nav shell with a **year switcher**, and blob storage (local dev / R2 prod, upload through the API with EXIF stripped). Records can link to a roadmap item (`roadmap_item_id`, the "fulfils" link). See `decisions/0010`–`0012` and `build/p-4xx`–`p-6xx`.
+- v1 (**shipped**): a unified `records` table (job/contribution/project, `details` JSONB) + `attachments`, a chronological **journal**, a two-surface shell (Roadmap | Journal) with a **year/edition switcher**, **editions** (live/grace/sealed — service logic over `roadmaps`, no new table), and blob storage (local dev / S3-compatible prod incl. R2, upload through the API with EXIF stripped). Records can link to a roadmap item (`roadmap_item_id`, the "fulfils" link). See `decisions/0010`–`0015` and `build/p-4xx`–`p-6xx`.
 
 ## Design rules
 
@@ -36,4 +36,4 @@ Editorial / almanac. Tokens: `yiv-hq/design/tokens.json`.
 
 - Record significant choices as an ADR in `yiv-hq/decisions/` (append-only; supersede, don't rewrite).
 - Keep `docs/data-model.md`, `diagrams/yiv-schema.drawio`, and `design/tokens.json` in step with reality.
-- v0 is the roadmap module only; records, GitHub sync, image uploads, and the wrapped are deferred but designed for.
+- v1 is shipped (roadmap + journal of records + image uploads + editions); GitHub sync (v1.5) and the wrapped (v2) are deferred but designed for.
